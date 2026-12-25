@@ -57,20 +57,21 @@
     }
     .site-card:hover { border-color: #475569; background: #19253e; }
     .site-card.active { border-color: var(--cyan); background: #162645; box-shadow: 0 0 0 1px rgba(56,189,248,0.35), 0 6px 18px rgba(0,0,0,0.35); }
-    .sc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .sc-name-wrap { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .sc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+    .sc-name-wrap { display: flex; align-items: flex-start; gap: 7px; min-width: 0; flex: 1; }
     .sc-code {
       display: inline-flex; align-items: center; justify-content: center;
-      min-width: 26px; height: 22px; padding: 0 6px; border-radius: 6px;
-      font-size: 12px; font-weight: 800; color: #050a14; flex-shrink: 0;
+      min-width: 26px; height: 21px; padding: 0 6px; border-radius: 6px;
+      font-size: 11.5px; font-weight: 800; color: #050a14; flex-shrink: 0; margin-top: 1px;
     }
-    .sc-name { font-size: 13.5px; font-weight: 700; color: #f8fafc; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .sc-tag { font-size: 10.5px; font-weight: 600; padding: 2px 6px; border-radius: 4px; background: rgba(255,255,255,0.08); color: #cbd5e1; flex-shrink: 0; }
+    .sc-name { font-size: 13px; font-weight: 700; color: #f8fafc; line-height: 1.32; white-space: normal; word-break: break-word; }
+    .sc-tag { font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 4px; background: rgba(255,255,255,0.08); color: #cbd5e1; flex-shrink: 0; white-space: nowrap; margin-top: 1px; }
 
     .sc-drive {
-      margin-top: 7px; display: flex; align-items: center; justify-content: space-between;
-      font-size: 12px; color: #e2e8f0; background: rgba(15,23,42,0.7);
-      padding: 5px 8px; border-radius: 6px; border: 1px solid rgba(148,163,184,0.16);
+      margin-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-size: 11.5px; color: #e2e8f0; background: rgba(15,23,42,0.72);
+      padding: 4px 8px; border-radius: 6px; border: 1px solid rgba(148,163,184,0.16);
+      white-space: nowrap;
     }
     .sc-drive strong { color: #facc15; font-variant-numeric: tabular-nums; }
     .sc-pills { margin-top: 7px; display: flex; flex-wrap: wrap; gap: 5px; }
@@ -319,11 +320,11 @@
       </div>
     </div>
 
-    <!-- Bottom-Right Interactive Radar FoV Sandbox -->
-    <section id="radar-panel">
+    <!-- Bottom-Right Interactive Radar FoV Sandbox (Collapsed by default so satellite view is 100% unobstructed) -->
+    <section id="radar-panel" class="collapsed">
       <div class="rp-head" id="rp-toggle">
-        <span>🎛️ 雷达视场 & 实时试摆沙盘</span>
-        <span id="rp-arrow">▾</span>
+        <span>🎛️ 雷达视场 & 试摆沙盘</span>
+        <span id="rp-arrow">▸</span>
       </div>
       <div class="rp-body">
         <div class="rp-row">
@@ -616,10 +617,12 @@
     });
   }
 
-  // --- Render Active Site FoV & Polar Range Rings ---
+  // --- Render Active Site FoV & Polar Range Rings (only at zoom >= 14 so overview stays crisp) ---
   function renderFov() {
     grpFov.clearLayers();
+    updateLiveReadout();
     if (!document.getElementById("chk-fov").checked) return;
+    if (map.getZoom() < 14) return;
 
     const az1 = curAz - curHalf, az2 = curAz + curHalf;
     const pts = [curP0];
@@ -646,13 +649,13 @@
         })
       }).addTo(grpFov);
     }
-    updateLiveReadout();
   }
 
-  // --- Render Active Site Deployment Markers (Car, P0, Walk Path, CR1/CR2) ---
+  // --- Render Active Site Deployment Markers (Only show detail labels at zoom >= 14 so overview pins stay 100% clean!) ---
   function renderDeploy() {
     grpDeploy.clearLayers();
     if (!document.getElementById("chk-deploy").checked) return;
+    if (map.getZoom() < 14) return;
     const s = activeSite;
 
     // Car approach road & parking
@@ -663,7 +666,7 @@
       icon: L.divIcon({
         className: "",
         html: `<div class="map-tag" style="border-color:#4ade80;color:#86efac;">🚗 停车/卸车位</div>`,
-        iconSize: [104, 22], iconAnchor: [52, 11]
+        iconSize: [104, 22], iconAnchor: [52, -8]
       }),
       zIndexOffset: 650
     }).bindPopup(`<b>🚗 停车/进场位</b><br/>${s.parkingLabel}<br/>高德: <code>${s.parking[1].toFixed(5)},${s.parking[0].toFixed(5)}</code>`).addTo(grpDeploy);
@@ -685,19 +688,19 @@
         icon: L.divIcon({
           className: "",
           html: `<div class="map-tag" style="border-color:#facc15;color:#fef08a;">${lbl}</div>`,
-          iconSize: [100, 22], iconAnchor: [50, 11]
+          iconSize: [100, 22], iconAnchor: [50, 24]
         }),
         zIndexOffset: 640
       }).bindPopup(`<b>${lbl}</b><br/>${desc}<br/>距当前 P0 斜距: <b>${Math.round(haversineM(curP0, pt))} m</b>`).addTo(grpDeploy);
     });
 
-    // Draggable ★ P0 Radar Setup Marker
+    // Draggable ★ P0 Radar Setup Marker (anchored slightly above point so it doesn't collide with nearby parking tag)
     const p0Mk = L.marker(curP0, {
       draggable: dragP0Enabled,
       icon: L.divIcon({
         className: "",
         html: `<div style="padding:3px 9px;border-radius:999px;background:#00f0ff;color:#050a14;border:2px solid #fff;font-weight:900;font-size:12px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,240,255,0.55);cursor:${dragP0Enabled?'grab':'pointer'};">★ P0 雷达机位${dragP0Enabled?' (可拖)':''}</div>`,
-        iconSize: [110, 26], iconAnchor: [55, 13]
+        iconSize: [110, 26], iconAnchor: [55, 28]
       }),
       zIndexOffset: 850
     }).bindPopup(`<b>${s.p0Label}</b><br/>高德 GCJ-02: <code>${curP0[1].toFixed(5)},${curP0[0].toFixed(5)}</code><br/>首站 3 档建议: <b>${s.pitchSOP}</b>`).addTo(grpDeploy);
@@ -710,10 +713,11 @@
     p0Mk.on("dragend", () => renderDeploy());
   }
 
-  // --- Render Rock Target Zone & Avoid Zone ---
+  // --- Render Rock Target Zone & Avoid Zone (only at zoom >= 14) ---
   function renderZones() {
     grpZones.clearLayers();
     if (!document.getElementById("chk-zones").checked) return;
+    if (map.getZoom() < 14) return;
     const s = activeSite;
     if (s.rockPoly) {
       L.polygon(s.rockPoly, { color: "#facc15", weight: 2.2, dashArray: "6,5", fillColor: "#facc15", fillOpacity: 0.12 })
@@ -724,6 +728,17 @@
         .bindPopup(`<b style="color:#fca5a5;">避障 / 掩膜剔除提示</b><br/>${s.avoidLabel}`).addTo(grpZones);
     }
   }
+
+  // Sync overview vs close-up detail layers cleanly across zoom levels
+  function syncZoomLayers() {
+    const zoomedIn = map.getZoom() >= 14;
+    if (zoomedIn && map.hasLayer(grpOverviewPins)) map.removeLayer(grpOverviewPins);
+    else if (!zoomedIn && !map.hasLayer(grpOverviewPins)) map.addLayer(grpOverviewPins);
+    renderDeploy();
+    renderZones();
+    renderFov();
+  }
+  map.on("zoomend", syncZoomLayers);
 
   function updateLiveReadout() {
     const dTgt = Math.round(haversineM(curP0, activeSite.targetCenter));
@@ -763,13 +778,11 @@
     document.getElementById("btn-top-nav").href = amapNavUrl(activeSite);
 
     renderRoutes();
-    renderFov();
-    renderDeploy();
-    renderZones();
+    syncZoomLayers();
 
     if (viewMode === "route") {
       const b = L.latLngBounds(activeSite.routePath);
-      map.fitBounds(b, { paddingTopLeft: [60, 110], paddingBottomRight: [320, 70], maxZoom: 12 });
+      map.fitBounds(b, { paddingTopLeft: [60, 110], paddingBottomRight: [90, 70], maxZoom: 12 });
     } else if (viewMode === "sat") {
       setBasemap("sat_lbl");
       map.flyTo(activeSite.center, activeSite.zoom, { duration: 0.9 });
@@ -930,11 +943,12 @@
         <rect x="24" y="12" width="36" height="6" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/>
         <rect x="37" y="-2" width="10" height="14" fill="#e2e8f0" stroke="#0f172a" stroke-width="1"/>
         <rect x="27" y="-12" width="32" height="11" rx="2" fill="#38bdf8" stroke="#fff" stroke-width="1.4"/>
-        <text x="-8" y="42" fill="#fef08a" font-size="11" font-weight="700" text-anchor="end">液压升降</text>
-        <text x="-8" y="55" fill="#fef08a" font-size="10.5" font-weight="700" text-anchor="end">Δz=+2~5cm</text>
+        <rect x="86" y="28" width="74" height="32" rx="5" fill="#0f172a" fill-opacity="0.88" stroke="#facc15" stroke-width="1.1"/>
+        <text x="123" y="42" fill="#fef08a" font-size="10.5" font-weight="700" text-anchor="middle">液压升降</text>
+        <text x="123" y="55" fill="#fde68a" font-size="10" font-weight="700" text-anchor="middle">Δz=+2~5cm</text>
       </g>`;
 
-    const drawTripod = (x, y) => `
+    const drawTripod = (x, y, lblOffsetX = 0) => `
       <g transform="translate(${x},${y})">
         <line x1="34" y1="14" x2="8" y2="76" stroke="#cbd5e1" stroke-width="3"/>
         <line x1="34" y1="14" x2="34" y2="76" stroke="#94a3b8" stroke-width="2.5"/>
@@ -942,35 +956,38 @@
         <rect x="24" y="8" width="20" height="7" rx="1.5" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/>
         <rect x="29" y="-4" width="10" height="12" fill="#e2e8f0"/>
         <rect x="19" y="-14" width="32" height="11" rx="2" fill="#38bdf8" stroke="#fff" stroke-width="1.4"/>
-        <text x="34" y="96" fill="#7dd3fc" font-size="11" font-weight="700" text-anchor="middle">重型三脚架 (轻装搬站 20~40 cm)</text>
+        <rect x="${-66 + lblOffsetX}" y="82" width="200" height="22" rx="5" fill="#0f172a" fill-opacity="0.88" stroke="#38bdf8" stroke-width="1"/>
+        <text x="${34 + lblOffsetX}" y="97" fill="#7dd3fc" font-size="11" font-weight="700" text-anchor="middle">重型三脚架 (轻装搬站 20~40 cm)</text>
       </g>`;
 
     let profile = "", plan = "";
 
     if (s.schematicType === "gezishan") {
       profile = `
-        <polygon points="0,255 430,255 460,268 570,268 615,212 645,212 695,154 725,154 778,96 812,96 875,45 980,45 980,295 0,295" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
-        <polygon points="570,268 615,212 645,212 695,154 725,154 778,96 812,96 875,45 980,45 980,268" fill="#475569" stroke="#cbd5e1" stroke-width="2"/>
-        ${drawSUV(24, 182, "SUV 车尾供电")}
-        <line x1="150" y1="226" x2="225" y2="226" stroke="#4ade80" stroke-width="2.2" marker-start="url(#arrG)" marker-end="url(#arrG)"/>
-        <text x="187" y="218" fill="#4ade80" font-size="11" font-weight="700" text-anchor="middle">车尾直卸 ≤5m</text>
-        ${drawYellowCart(256, 174, true)}
-        <polygon points="315,167 630,210 860,48" fill="url(#beamGrad)"/>
-        <line x1="315" y1="167" x2="635" y2="210" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
-        <line x1="315" y1="167" x2="710" y2="152" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
-        <line x1="315" y1="167" x2="795" y2="94" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
-        <line x1="315" y1="167" x2="865" y2="48" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
-        <rect x="405" y="106" width="210" height="52" rx="8" fill="#082f49" stroke="#38bdf8" stroke-width="1.4"/>
-        <text x="510" y="127" fill="#7dd3fc" font-size="12" font-weight="700" text-anchor="middle">斜距 R = 140 ~ 320 m</text>
-        <text x="510" y="146" fill="#e0f2fe" font-size="11.5" text-anchor="middle">高差 ΔZ = 40~80 m · 3档 0/+12/+24°</text>
+        <polygon points="0,255 430,255 460,268 570,268 615,212 645,212 695,154 725,154 778,96 812,96 875,54 980,54 980,298 0,298" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+        <polygon points="570,268 615,212 645,212 695,154 725,154 778,96 812,96 875,54 980,54 980,268" fill="#475569" stroke="#cbd5e1" stroke-width="2"/>
+        ${drawSUV(22, 182, "SUV 车尾供电")}
+        <line x1="150" y1="224" x2="225" y2="224" stroke="#4ade80" stroke-width="2.2" marker-start="url(#arrG)" marker-end="url(#arrG)"/>
+        <text x="187" y="214" fill="#4ade80" font-size="11" font-weight="700" text-anchor="middle">车尾直卸 ≤5m</text>
+        ${drawYellowCart(250, 174, true)}
+        <polygon points="309,167 630,210 865,56" fill="url(#beamGrad)"/>
+        <line x1="309" y1="167" x2="635" y2="210" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <line x1="309" y1="167" x2="710" y2="152" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <line x1="309" y1="167" x2="795" y2="94" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <line x1="309" y1="167" x2="865" y2="56" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <rect x="290" y="54" width="236" height="52" rx="8" fill="#082f49" stroke="#38bdf8" stroke-width="1.4"/>
+        <text x="408" y="75" fill="#7dd3fc" font-size="12" font-weight="700" text-anchor="middle">斜距 R = 140 ~ 320 m</text>
+        <text x="408" y="94" fill="#e0f2fe" font-size="11.2" text-anchor="middle">高差 ΔZ = 40~80 m · 3档 0/+12/+24°</text>
         <polygon points="710,140 701,154 719,154" fill="#facc15" stroke="#000" stroke-width="1.5"/>
-        <text x="694" y="142" fill="#fef08a" font-size="11.5" font-weight="700" text-anchor="end">▲ CR2 测微滑台 (拧1~5mm)</text>
+        <rect x="526" y="132" width="166" height="22" rx="5" fill="#1e1b4b" fill-opacity="0.92" stroke="#facc15" stroke-width="1.1"/>
+        <text x="609" y="147" fill="#fef08a" font-size="11" font-weight="700" text-anchor="middle">▲ CR2 测微滑台 (拧1~5mm)</text>
         <polygon points="795,82 786,96 804,96" fill="#facc15" stroke="#000" stroke-width="1.5"/>
-        <text x="778" y="84" fill="#fef08a" font-size="11.5" font-weight="700" text-anchor="end">▲ CR1 静止参考角反</text>
-        <rect x="780" y="175" width="180" height="62" rx="8" fill="#1e293b" stroke="#22c55e" stroke-width="1.6"/>
-        <text x="870" y="198" fill="#86efac" font-size="12.5" font-weight="700" text-anchor="middle">0% 植被纯灰岩台阶</text>
-        <text x="870" y="218" fill="#cbd5e1" font-size="11" text-anchor="middle">中南平盘↔东北崖壁全干燥</text>
-        <text x="870" y="232" fill="#cbd5e1" font-size="11" text-anchor="middle">无水潭阻隔，可直接步行放角反</text>`;
+        <rect x="646" y="72" width="132" height="22" rx="5" fill="#1e1b4b" fill-opacity="0.92" stroke="#facc15" stroke-width="1.1"/>
+        <text x="712" y="87" fill="#fef08a" font-size="11" font-weight="700" text-anchor="middle">▲ CR1 静止参考角反</text>
+        <rect x="780" y="180" width="180" height="62" rx="8" fill="#1e293b" stroke="#22c55e" stroke-width="1.6"/>
+        <text x="870" y="203" fill="#86efac" font-size="12.5" font-weight="700" text-anchor="middle">0% 植被纯灰岩台阶</text>
+        <text x="870" y="222" fill="#cbd5e1" font-size="11" text-anchor="middle">中南平盘↔东北崖壁全干燥</text>
+        <text x="870" y="236" fill="#cbd5e1" font-size="11" text-anchor="middle">无水潭阻隔，可直接步行放角反</text>`;
       plan = `
         <rect x="22" y="340" width="936" height="165" rx="10" fill="#0f172a" stroke="#263449" stroke-width="1.5"/>
         <text x="38" y="364" fill="#facc15" font-size="13" font-weight="700">俯视现场作业布局（压实碎石平盘 + 2 块胶合板拼接轨道）</text>
@@ -993,22 +1010,24 @@
         <text x="646" y="473" fill="#fde047" font-size="11.2">• 全站仪架设于胶合板右侧 4 m 处外检雷达中心</text>`;
     } else if (s.schematicType === "wulongquan_main") {
       profile = `
-        <polygon points="0,240 385,240 415,278 585,278 620,235 660,235 715,172 750,172 805,108 845,108 910,48 980,48 980,295 0,295" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+        <polygon points="0,240 385,240 415,278 585,278 620,235 660,235 715,172 750,172 805,108 845,108 910,54 980,54 980,298 0,298" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
         <polygon points="402,262 598,262 585,278 415,278" fill="#0e7490" fill-opacity="0.72" stroke="#38bdf8" stroke-width="1.4"/>
         <text x="500" y="274" fill="#cffafe" font-size="10.5" font-weight="700" text-anchor="middle">平静矿坑湖（前向镜面反射·无近距杂波）</text>
         ${drawSUV(22, 167, "SUV 南岸矿道")}
-        ${drawYellowCart(245, 160, true)}
-        <polygon points="304,152 645,232 900,50" fill="url(#beamGrad)"/>
-        <line x1="304" y1="152" x2="730" y2="170" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
-        <line x1="304" y1="152" x2="825" y2="106" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
-        <line x1="304" y1="152" x2="905" y2="50" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
-        <rect x="405" y="88" width="235" height="56" rx="8" fill="#082f49" stroke="#38bdf8" stroke-width="1.4"/>
-        <text x="522" y="110" fill="#7dd3fc" font-size="12" font-weight="700" text-anchor="middle">跨湖斜距 R = 220 ~ 420 m</text>
-        <text x="522" y="130" fill="#e0f2fe" font-size="11.2" text-anchor="middle">激活长距大气 c1·R + B_max ≈ 11~13 m</text>
+        ${drawYellowCart(225, 160, true)}
+        <polygon points="284,152 645,232 900,56" fill="url(#beamGrad)"/>
+        <line x1="284" y1="152" x2="730" y2="170" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <line x1="284" y1="152" x2="825" y2="106" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <line x1="284" y1="152" x2="905" y2="56" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <rect x="296" y="54" width="246" height="54" rx="8" fill="#082f49" stroke="#38bdf8" stroke-width="1.4"/>
+        <text x="419" y="75" fill="#7dd3fc" font-size="12" font-weight="700" text-anchor="middle">跨湖斜距 R = 220 ~ 420 m</text>
+        <text x="419" y="95" fill="#e0f2fe" font-size="11.2" text-anchor="middle">激活长距大气 c1·R + B_max ≈ 11~13 m</text>
         <polygon points="732,158 723,172 741,172" fill="#facc15" stroke="#000" stroke-width="1.5"/>
-        <text x="716" y="160" fill="#fef08a" font-size="11.2" font-weight="700" text-anchor="end">▲ CR2 (高出水面 ≥10m 防多径!)</text>
+        <rect x="520" y="148" width="194" height="22" rx="5" fill="#1e1b4b" fill-opacity="0.92" stroke="#facc15" stroke-width="1.1"/>
+        <text x="617" y="163" fill="#fef08a" font-size="10.8" font-weight="700" text-anchor="middle">▲ CR2 (高出水面 ≥10m 防多径)</text>
         <polygon points="826,94 817,108 835,108" fill="#facc15" stroke="#000" stroke-width="1.5"/>
-        <text x="810" y="96" fill="#fef08a" font-size="11.2" font-weight="700" text-anchor="end">▲ CR1 静止大角反</text>
+        <rect x="680" y="84" width="128" height="22" rx="5" fill="#1e1b4b" fill-opacity="0.92" stroke="#facc15" stroke-width="1.1"/>
+        <text x="744" y="99" fill="#fef08a" font-size="10.8" font-weight="700" text-anchor="middle">▲ CR1 静止大角反</text>
         <rect x="765" y="185" width="195" height="58" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.6"/>
         <text x="862" y="208" fill="#6ee7b7" font-size="12.5" font-weight="700" text-anchor="middle">1.2 km 纯白石灰岩断崖</text>
         <text x="862" y="228" fill="#cbd5e1" font-size="11" text-anchor="middle">0% 植被 · 超宽扇区 GDOP 极佳</text>`;
@@ -1032,30 +1051,31 @@
         <text x="666" y="470" fill="#fecaca" font-size="11.2">  科研测试函对接现场治理项目部</text>`;
     } else if (s.schematicType === "lingshan") {
       profile = `
-        <polygon points="0,248 165,248 295,254 365,254 405,278 555,278 595,242 630,210 660,210 705,162 735,162 782,115 840,108 980,78 980,295 0,295" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
-        <polygon points="595,242 630,210 660,210 705,162 735,162 782,115 805,115 805,242" fill="#78716c" stroke="#facc15" stroke-width="2" stroke-dasharray="5,4"/>
-        <!-- Forest trees on cliff top (>270m) -->
-        <ellipse cx="838" cy="92" rx="28" ry="18" fill="#15803d" stroke="#4ade80" stroke-width="1.2"/>
-        <ellipse cx="888" cy="82" rx="34" ry="20" fill="#166534" stroke="#4ade80" stroke-width="1.2"/>
-        <ellipse cx="942" cy="70" rx="32" ry="22" fill="#15803d" stroke="#4ade80" stroke-width="1.2"/>
-        <rect x="808" y="42" width="160" height="44" rx="6" fill="#450a0a" stroke="#f87171" stroke-width="1.4"/>
-        <text x="888" y="61" fill="#fca5a5" font-size="11.2" font-weight="700" text-anchor="middle">× 崖顶森林 (R > 270m)</text>
-        <text x="888" y="77" fill="#fecaca" font-size="10.5" text-anchor="middle">workMask 截断 + D_A 滤除</text>
-        <polygon points="392,264 568,264 555,278 405,278" fill="#0e7490" fill-opacity="0.72" stroke="#38bdf8" stroke-width="1.2"/>
+        <polygon points="0,248 165,248 295,254 375,254 415,278 555,278 595,242 630,210 660,210 705,162 735,162 782,118 840,112 965,86 965,298 0,298" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+        <polygon points="595,242 630,210 660,210 705,162 735,162 782,118 805,118 805,242" fill="#78716c" stroke="#facc15" stroke-width="2" stroke-dasharray="5,4"/>
+        <!-- Forest trees safely inside x <= 955 -->
+        <ellipse cx="836" cy="96" rx="24" ry="15" fill="#15803d" stroke="#4ade80" stroke-width="1.2"/>
+        <ellipse cx="882" cy="88" rx="28" ry="17" fill="#166534" stroke="#4ade80" stroke-width="1.2"/>
+        <ellipse cx="928" cy="80" rx="26" ry="17" fill="#15803d" stroke="#4ade80" stroke-width="1.2"/>
+        <rect x="790" y="44" width="174" height="40" rx="6" fill="#450a0a" stroke="#f87171" stroke-width="1.4"/>
+        <text x="877" y="61" fill="#fca5a5" font-size="11" font-weight="700" text-anchor="middle">× 崖顶森林 (R > 270m)</text>
+        <text x="877" y="76" fill="#fecaca" font-size="10.2" text-anchor="middle">workMask 截断 + D_A 滤除</text>
+        <polygon points="402,264 568,264 555,278 415,278" fill="#0e7490" fill-opacity="0.72" stroke="#38bdf8" stroke-width="1.2"/>
         ${drawSUV(18, 174, "Y081 公路停靠")}
-        <line x1="145" y1="228" x2="295" y2="228" stroke="#f87171" stroke-width="2.4" stroke-dasharray="5,4" marker-end="url(#arrY)"/>
-        <text x="220" y="218" fill="#fca5a5" font-size="11" font-weight="700" text-anchor="middle">泥土小道 150m 轻装搬运</text>
-        <text x="220" y="242" fill="#fecaca" font-size="10.2" text-anchor="middle">× 不带 50kg 黄色小车</text>
-        ${drawTripod(312, 178)}
-        <polygon points="355,170 620,210 780,115" fill="url(#beamGrad)"/>
-        <line x1="355" y1="170" x2="645" y2="208" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
-        <line x1="355" y1="170" x2="720" y2="160" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
-        <line x1="355" y1="170" x2="782" y2="115" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <line x1="145" y1="228" x2="290" y2="228" stroke="#f87171" stroke-width="2.4" stroke-dasharray="5,4" marker-end="url(#arrY)"/>
+        <text x="218" y="218" fill="#fca5a5" font-size="11" font-weight="700" text-anchor="middle">泥土小道 150m 轻装搬运</text>
+        <text x="218" y="242" fill="#fecaca" font-size="10.2" text-anchor="middle">× 不带 50kg 黄色小车</text>
+        ${drawTripod(306, 178, -28)}
+        <polygon points="349,170 620,210 780,118" fill="url(#beamGrad)"/>
+        <line x1="349" y1="170" x2="645" y2="208" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <line x1="349" y1="170" x2="720" y2="160" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <line x1="349" y1="170" x2="782" y2="118" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <rect x="298" y="54" width="234" height="52" rx="8" fill="#082f49" stroke="#facc15" stroke-width="1.4"/>
+        <text x="415" y="75" fill="#fef08a" font-size="12" font-weight="700" text-anchor="middle">有效裸岩带 R = 160~265 m</text>
+        <text x="415" y="94" fill="#e0f2fe" font-size="11" text-anchor="middle">高差 40~65 m · Y081 公道免审批</text>
         <polygon points="720,148 711,162 729,162" fill="#facc15" stroke="#000" stroke-width="1.5"/>
-        <text x="698" y="142" fill="#fef08a" font-size="11.2" font-weight="700" text-anchor="end">▲ CR1/CR2 置于高台 (≥8m防多径)</text>
-        <rect x="425" y="96" width="205" height="52" rx="8" fill="#082f49" stroke="#facc15" stroke-width="1.4"/>
-        <text x="527" y="117" fill="#fef08a" font-size="12" font-weight="700" text-anchor="middle">有效裸岩带 R = 160~265 m</text>
-        <text x="527" y="136" fill="#e0f2fe" font-size="11" text-anchor="middle">高差 40~65 m · Y081 公共道路免审批</text>`;
+        <rect x="526" y="138" width="182" height="22" rx="5" fill="#1e1b4b" fill-opacity="0.92" stroke="#facc15" stroke-width="1.1"/>
+        <text x="617" y="153" fill="#fef08a" font-size="10.8" font-weight="700" text-anchor="middle">▲ CR1/CR2 高台 (≥8m防多径)</text>`;
       plan = `
         <rect x="22" y="340" width="936" height="165" rx="10" fill="#0f172a" stroke="#263449" stroke-width="1.5"/>
         <text x="38" y="364" fill="#38bdf8" font-size="13" font-weight="700">轻装三脚架跨天复测方案（零门禁保底场地 · 同步验证 D_A 抗植被掩膜能力）</text>
@@ -1071,32 +1091,31 @@
         <text x="514" y="470" fill="#86efac" font-size="11.2">• 西侧有陆上旱道绕水直通北崖 1~2 级岩石马道放角反</text>`;
     } else if (s.schematicType === "xiajiasi") {
       profile = `
-        <polygon points="0,252 435,252 465,252 540,210 660,152 840,122 980,122 980,295 0,295" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
-        <!-- Concrete/Stone Upstream Revetment band -->
+        <polygon points="0,252 435,252 465,252 540,210 660,152 840,122 980,122 980,298 0,298" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
         <polygon points="465,252 540,210 660,152 840,122 840,136 665,165 548,220 480,258" fill="#94a3b8" stroke="#f8fafc" stroke-width="2"/>
-        <!-- Winter low water level -->
         <rect x="465" y="246" width="515" height="18" fill="#0e7490" fill-opacity="0.55"/>
         <line x1="465" y1="246" x2="980" y2="246" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="6,4"/>
         <text x="865" y="261" fill="#bae6fd" font-size="11" font-weight="700" text-anchor="middle">12月—3月冬季枯水位（砌石护坡大面积出露）</text>
-        ${drawSUV(26, 178, "SUV 柏油路直停")}
+        ${drawSUV(22, 178, "SUV 柏油路直停")}
         <line x1="150" y1="224" x2="215" y2="224" stroke="#4ade80" stroke-width="2.2" marker-start="url(#arrG)" marker-end="url(#arrG)"/>
-        <text x="182" y="216" fill="#86efac" font-size="11" font-weight="700" text-anchor="middle">0m 尾门直卸</text>
-        ${drawYellowCart(245, 171, false)}
-        <polygon points="304,164 550,208 830,125" fill="url(#beamGrad)"/>
-        <line x1="304" y1="164" x2="565" y2="196" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
-        <line x1="304" y1="164" x2="675" y2="148" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
-        <line x1="304" y1="164" x2="825" y2="124" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <text x="182" y="214" fill="#86efac" font-size="11" font-weight="700" text-anchor="middle">0m 尾门直卸</text>
+        ${drawYellowCart(242, 171, false)}
+        <polygon points="301,164 550,208 830,125" fill="url(#beamGrad)"/>
+        <line x1="301" y1="164" x2="565" y2="196" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <line x1="301" y1="164" x2="675" y2="148" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <line x1="301" y1="164" x2="825" y2="124" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
         <polygon points="620,160 611,174 629,174" fill="#facc15" stroke="#000" stroke-width="1.5"/>
-        <text x="615" y="150" fill="#fef08a" font-size="11.2" font-weight="700" text-anchor="middle">▲ CR2 测微角反</text>
+        <rect x="556" y="122" width="114" height="22" rx="5" fill="#1e1b4b" fill-opacity="0.92" stroke="#facc15" stroke-width="1.1"/>
+        <text x="613" y="137" fill="#fef08a" font-size="11" font-weight="700" text-anchor="middle">▲ CR2 测微角反</text>
         <polygon points="750,125 741,139 759,139" fill="#facc15" stroke="#000" stroke-width="1.5"/>
-        <text x="750" y="114" fill="#fef08a" font-size="11.2" font-weight="700" text-anchor="middle">▲ CR1 静止参考</text>
-        <rect x="400" y="54" width="280" height="58" rx="8" fill="#082f49" stroke="#f59e0b" stroke-width="1.5"/>
-        <text x="540" y="76" fill="#fde047" font-size="12" font-weight="700" text-anchor="middle">斜视纯干砌块石/混凝土迎水坡 (0% 草皮)</text>
-        <text x="540" y="97" fill="#e0f2fe" font-size="11.2" text-anchor="middle">斜距 80~260 m · 出露高差 10~15 m · 3档 -6/0/+12°</text>`;
+        <rect x="698" y="88" width="114" height="22" rx="5" fill="#1e1b4b" fill-opacity="0.92" stroke="#facc15" stroke-width="1.1"/>
+        <text x="755" y="103" fill="#fef08a" font-size="11" font-weight="700" text-anchor="middle">▲ CR1 静止参考</text>
+        <rect x="260" y="54" width="290" height="54" rx="8" fill="#082f49" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="405" y="75" fill="#fde047" font-size="12" font-weight="700" text-anchor="middle">斜视纯干砌块石/混凝土迎水坡 (0% 草皮)</text>
+        <text x="405" y="95" fill="#e0f2fe" font-size="11.2" text-anchor="middle">斜距 80~260 m · 出露高差 10~15 m · -6/0/+12°</text>`;
       plan = `
         <rect x="22" y="340" width="936" height="165" rx="10" fill="#0f172a" stroke="#263449" stroke-width="1.5"/>
         <text x="38" y="364" fill="#fbbf24" font-size="13" font-weight="700">俯视拐角布设：光滑柏油路 0m 丝滑推车 + 严格规避下游 85% 草皮坡</text>
-        <!-- Dam crest bend schematic -->
         <polygon points="48,478 245,478 465,382 495,392 260,492 48,492" fill="#475569" stroke="#cbd5e1" stroke-width="1.6"/>
         <polygon points="245,478 465,382 440,372 225,468" fill="#94a3b8" stroke="#f8fafc" stroke-width="1.2"/>
         <polygon points="260,492 495,392 528,408 295,500" fill="#166534" fill-opacity="0.7" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4,4"/>
@@ -1111,26 +1130,26 @@
         <text x="586" y="466" fill="#fde047" font-size="11.2">• 诚实定位：高差偏小，适合作为野外首秀练手与水工</text>
         <text x="586" y="482" fill="#fde047" font-size="11.2">  砌石护坡验证；论文大高差验证首选①乌龙泉或④大冶</text>`;
     } else {
-      // Daye Superpit
+      // Daye Superpit (Shifted cleanly downward below title band so ZERO overlap with top header!)
       profile = `
-        <polygon points="0,104 370,104 410,165 440,165 480,225 515,225 555,275 630,275 670,228 700,228 740,178 770,178 812,126 842,126 890,74 980,74 980,295 0,295" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
-        <polygon points="630,275 670,228 700,228 740,178 770,178 812,126 842,126 890,74 980,74 980,275" fill="#475569" stroke="#e2e8f0" stroke-width="2"/>
-        ${drawSUV(18, 30, "公园广场停车")}
-        <line x1="142" y1="86" x2="280" y2="86" stroke="#f87171" stroke-width="2.4" stroke-dasharray="5,4" marker-end="url(#arrY)"/>
-        <text x="212" y="75" fill="#fca5a5" font-size="11" font-weight="700" text-anchor="middle">~200m 林间台阶</text>
-        <text x="212" y="99" fill="#fecaca" font-size="10.2" text-anchor="middle">× 50kg 小车推不上去</text>
-        ${drawTripod(296, 28)}
-        <polygon points="340,22 650,272 895,75" fill="url(#beamGrad)"/>
-        <line x1="340" y1="22" x2="655" y2="270" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
-        <line x1="340" y1="22" x2="755" y2="176" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
-        <line x1="340" y1="22" x2="890" y2="75" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
-        <rect x="430" y="34" width="255" height="58" rx="8" fill="#1e1b4b" stroke="#c084fc" stroke-width="1.5"/>
-        <text x="557" y="56" fill="#e9d5ff" font-size="12" font-weight="700" text-anchor="middle">下倾三档 0° / -6° / -18° 俯视百米天坑</text>
-        <text x="557" y="76" fill="#cbd5e1" font-size="11.2" text-anchor="middle">R = 250~650 m · 高差 >150 m · 0% 植被！</text>
-        <rect x="755" y="195" width="205" height="62" rx="8" fill="#1e293b" stroke="#c084fc" stroke-width="1.6"/>
-        <text x="857" y="218" fill="#e9d5ff" font-size="12.5" font-weight="700" text-anchor="middle">15+ 级纯硬岩采矿台阶</text>
-        <text x="857" y="238" fill="#cbd5e1" font-size="11" text-anchor="middle">全图连片极高相干 · 无植被争议</text>
-        <text x="857" y="252" fill="#cbd5e1" font-size="11" text-anchor="middle">顶级期刊实测云图终极标杆</text>`;
+        <polygon points="0,148 370,148 410,196 440,196 480,242 515,242 555,280 630,280 670,238 700,238 740,192 770,192 812,146 842,146 890,98 980,98 980,305 0,305" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+        <polygon points="630,280 670,238 700,238 740,192 770,192 812,146 842,146 890,98 980,98 980,280" fill="#475569" stroke="#e2e8f0" stroke-width="2"/>
+        ${drawSUV(18, 74, "公园广场停车")}
+        <line x1="142" y1="128" x2="280" y2="128" stroke="#f87171" stroke-width="2.4" stroke-dasharray="5,4" marker-end="url(#arrY)"/>
+        <text x="212" y="117" fill="#fca5a5" font-size="11" font-weight="700" text-anchor="middle">~200m 林间台阶</text>
+        <text x="212" y="142" fill="#fecaca" font-size="10.2" text-anchor="middle">× 50kg 小车推不上去</text>
+        ${drawTripod(296, 72, -16)}
+        <polygon points="340,66 650,278 895,98" fill="url(#beamGrad)"/>
+        <line x1="340" y1="66" x2="655" y2="276" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <line x1="340" y1="66" x2="755" y2="190" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <line x1="340" y1="66" x2="890" y2="98" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <rect x="442" y="54" width="265" height="54" rx="8" fill="#1e1b4b" stroke="#c084fc" stroke-width="1.5"/>
+        <text x="574" y="75" fill="#e9d5ff" font-size="12" font-weight="700" text-anchor="middle">下倾三档 0° / -6° / -18° 俯视百米天坑</text>
+        <text x="574" y="95" fill="#cbd5e1" font-size="11.2" text-anchor="middle">R = 250~650 m · 高差 >150 m · 0% 植被！</text>
+        <rect x="755" y="205" width="205" height="62" rx="8" fill="#1e293b" stroke="#c084fc" stroke-width="1.6"/>
+        <text x="857" y="228" fill="#e9d5ff" font-size="12.5" font-weight="700" text-anchor="middle">15+ 级纯硬岩采矿台阶</text>
+        <text x="857" y="248" fill="#cbd5e1" font-size="11" text-anchor="middle">全图连片极高相干 · 无植被争议</text>
+        <text x="857" y="262" fill="#cbd5e1" font-size="11" text-anchor="middle">顶级期刊实测云图终极标杆</text>`;
       plan = `
         <rect x="22" y="340" width="936" height="165" rx="10" fill="#0f172a" stroke="#263449" stroke-width="1.5"/>
         <text x="38" y="364" fill="#e9d5ff" font-size="13" font-weight="700">观景台轻装三脚架方案 vs 矿区科研合作进车方案</text>
