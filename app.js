@@ -229,6 +229,7 @@
   let measureMode = false;
   let measurePts = [];
   let equipFilterNeeded = false;
+  let sidebarFilter = "all"; // "all" | "dam" | "slope" | "cart"
 
   // 90s Wheel Relaxation Timer state
   let timerSec = 90;
@@ -611,9 +612,15 @@
   function buildSidebar() {
     const listEl = document.getElementById("site-list");
     listEl.innerHTML = "";
-    SITES.forEach(s => {
+    const filtered = SITES.filter(s => {
+      if (sidebarFilter === "dam") return s.category === "dam";
+      if (sidebarFilter === "slope") return s.category === "slope";
+      if (sidebarFilter === "cart") return !!s.cartDirect;
+      return true;
+    });
+    filtered.forEach(s => {
       const card = document.createElement("div");
-      card.className = "site-card";
+      card.className = "site-card" + (s.id === activeSite.id ? " active" : "");
       card.id = "card-" + s.id;
       card.innerHTML = `
         <div class="sc-top">
@@ -1547,6 +1554,16 @@
   document.getElementById("btn-measure").addEventListener("click", () => setMeasure(!measureMode));
   document.getElementById("btn-measure-clear").addEventListener("click", () => { measurePts = []; renderMeasure(); });
   document.getElementById("btn-measure-exit").addEventListener("click", () => setMeasure(false));
+
+  // Sidebar category filter pills
+  document.querySelectorAll("#sb-filter-bar .flt-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      sidebarFilter = btn.dataset.flt;
+      document.querySelectorAll("#sb-filter-bar .flt-btn").forEach(b => b.classList.toggle("active", b === btn));
+      buildSidebar();
+      updateAllBadges();
+    });
+  });
 
   // Boot
   buildSidebar();

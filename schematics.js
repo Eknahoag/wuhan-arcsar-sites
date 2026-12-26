@@ -230,6 +230,168 @@ window.buildSiteSvg = function(s) {
       <text x="586" y="447" fill="#e2e8f0" font-size="11.2">• 完整跑通刚性 6 孔 + 推车双闭环 + 3m 重返 SOP + 锥筒警示</text>
       <text x="586" y="466" fill="#fde047" font-size="11.2">• 注意：因坡面高差 10~15m，须将坝顶路灯柱/防浪墙一并纳入</text>
       <text x="586" y="482" fill="#fde047" font-size="11.2">  视场增加垂向仰角多样性，避免 VIF(tz) 共线退化</text>`;
+  } else if (s.schematicType === "lushui") {
+    profile = `
+      <polygon points="0,252 435,252 465,274 585,274 615,248 635,248 665,78 790,78 818,248 980,248 980,298 0,298" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+      <!-- 49m Pure Concrete Gravity Dam Face & Spillway Piers -->
+      <polygon points="645,248 665,78 788,78 815,248" fill="#94a3b8" stroke="#f8fafc" stroke-width="2.2"/>
+      <rect x="680" y="94" width="14" height="148" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/>
+      <rect x="712" y="94" width="14" height="148" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/>
+      <rect x="744" y="94" width="14" height="148" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/>
+      <rect x="665" y="64" width="123" height="14" rx="2" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+      <rect x="448" y="256" width="152" height="18" fill="#0e7490" fill-opacity="0.72" stroke="#38bdf8" stroke-width="1.2"/>
+      <text x="524" y="269" fill="#cffafe" font-size="10" font-weight="700" text-anchor="middle">下游泄水河槽</text>
+      ${drawSUV(20, 178, "景区P位柏油停车")}
+      <line x1="146" y1="224" x2="215" y2="224" stroke="#4ade80" stroke-width="2.2" marker-start="url(#arrG)" marker-end="url(#arrG)"/>
+      <text x="180" y="214" fill="#86efac" font-size="10.8" font-weight="700" text-anchor="middle">硬化路直推</text>
+      ${drawYellowCart(242, 171, false)}
+      <polygon points="301,164 648,242 666,78" fill="url(#beamGrad)"/>
+      <line x1="301" y1="164" x2="652" y2="220" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="301" y1="164" x2="660" y2="152" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="301" y1="164" x2="666" y2="82" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <rect x="266" y="52" width="290" height="54" rx="8" fill="#082f49" stroke="#06b6d4" stroke-width="1.6"/>
+      <text x="411" y="73" fill="#67e8f9" font-size="12" font-weight="700" text-anchor="middle">49 m 纯预制混凝土重力坝 (0% 植被!)</text>
+      <text x="411" y="93" fill="#e0f2fe" font-size="11" text-anchor="middle">斜距 R=100~310 m · ΔZ 35~49 m · -6/0/+12°</text>
+      <polygon points="658,150 649,164 667,164" fill="#facc15" stroke="#000" stroke-width="1.5"/>
+      <rect x="466" y="138" width="174" height="22" rx="5" fill="#1e1b4b" fill-opacity="0.92" stroke="#facc15" stroke-width="1.1"/>
+      <text x="553" y="153" fill="#fef08a" font-size="10.8" font-weight="700" text-anchor="middle">▲ CR1/CR2 混凝土侧翼台</text>
+      <rect x="812" y="132" width="152" height="66" rx="8" fill="#1e293b" stroke="#06b6d4" stroke-width="1.6"/>
+      <text x="888" y="154" fill="#67e8f9" font-size="12" font-weight="700" text-anchor="middle">三峡试验坝标杆</text>
+      <text x="888" y="173" fill="#cbd5e1" font-size="10.8" text-anchor="middle">8 孔钢闸门 + 混凝土墩</text>
+      <text x="888" y="189" fill="#86efac" font-size="10.8" text-anchor="middle">零草皮 · 零泥路越野</text>`;
+    plan = `
+      <rect x="22" y="340" width="936" height="165" rx="10" fill="#0f172a" stroke="#263449" stroke-width="1.5"/>
+      <text x="38" y="363" fill="#67e8f9" font-size="13" font-weight="700">全程京港澳高速 G4 轻松直达 · 三峡试验坝主题公园硬化区全套双闭环布设</text>
+      <rect x="44" y="386" width="290" height="98" rx="8" fill="#141e33" stroke="#06b6d4" stroke-width="1.4"/>
+      <text x="60" y="409" fill="#67e8f9" font-size="12" font-weight="700">① 西岸柏油停车场 → 观景硬化台</text>
+      <text x="60" y="430" fill="#e2e8f0" font-size="11.2">• 下赤壁高速直达景区 P 位，免越野免泥路</text>
+      <text x="60" y="449" fill="#e2e8f0" font-size="11.2">• 硬化路直接推行黄色升降小车（免 18mm 胶合板）</text>
+      <text x="60" y="468" fill="#fde047" font-size="11.2">• 主视向 Az≈64°，R=100~310m 全立面高相干</text>
+      <rect x="352" y="386" width="285" height="98" rx="8" fill="#141e33" stroke="#facc15" stroke-width="1.4"/>
+      <text x="368" y="409" fill="#fef08a" font-size="12" font-weight="700">② 为什么远胜武汉本地土石坝？</text>
+      <text x="368" y="430" fill="#e2e8f0" font-size="11.2">• 武汉库坝多为草皮土石坝（高差仅 10~20m）</text>
+      <text x="368" y="449" fill="#e2e8f0" font-size="11.2">• 陆水大坝是 49m 高纯混凝土重力坝，0% 植被！</text>
+      <text x="368" y="468" fill="#86efac" font-size="11.2">• 天然完美验证 3D 高差解耦 + 长距 c1·R 大气</text>
+      <rect x="655" y="386" width="283" height="98" rx="8" fill="#141e33" stroke="#f59e0b" stroke-width="1.4"/>
+      <text x="671" y="409" fill="#fde68a" font-size="12" font-weight="700">③ 现场沟通与防扰要点</text>
+      <text x="671" y="430" fill="#e2e8f0" font-size="11.2">• 选工作日非泄洪时段，避开节假日大客流</text>
+      <text x="671" y="449" fill="#e2e8f0" font-size="11.2">• 随车带武大科研测试函向主题公园友好报备</text>
+      <text x="671" y="468" fill="#e2e8f0" font-size="11.2">• 角反安放于坝体西侧安全硬地，远离水雾区</text>`;
+  } else if (s.schematicType === "daoguanhe") {
+    profile = `
+      <polygon points="0,252 420,252 460,252 548,195 685,126 865,98 980,98 980,298 0,298" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+      <polygon points="460,252 548,195 685,126 865,98 865,116 692,143 558,208 480,258" fill="#cbd5e1" stroke="#f8fafc" stroke-width="2"/>
+      <rect x="460" y="244" width="520" height="18" fill="#0e7490" fill-opacity="0.58"/>
+      <line x1="460" y1="244" x2="980" y2="244" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="6,4"/>
+      <text x="860" y="259" fill="#bae6fd" font-size="11" font-weight="700" text-anchor="middle">冬季枯水位（宽 45~55 m 迎水块石护坡全出露）</text>
+      ${drawSUV(22, 178, "旅游大道柏油停")}
+      <line x1="150" y1="224" x2="215" y2="224" stroke="#4ade80" stroke-width="2.2" marker-start="url(#arrG)" marker-end="url(#arrG)"/>
+      <text x="182" y="214" fill="#86efac" font-size="11" font-weight="700" text-anchor="middle">0m 尾门直卸</text>
+      ${drawYellowCart(242, 171, false)}
+      <polygon points="301,164 550,196 860,102" fill="url(#beamGrad)"/>
+      <line x1="301" y1="164" x2="575" y2="180" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="301" y1="164" x2="695" y2="124" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="301" y1="164" x2="855" y2="100" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <polygon points="628,144 619,158 637,158" fill="#facc15" stroke="#000" stroke-width="1.5"/>
+      <rect x="562" y="108" width="114" height="22" rx="5" fill="#1e1b4b" fill-opacity="0.92" stroke="#facc15" stroke-width="1.1"/>
+      <text x="619" y="123" fill="#fef08a" font-size="11" font-weight="700" text-anchor="middle">▲ CR2 测微角反</text>
+      <polygon points="768,104 759,118 777,118" fill="#facc15" stroke="#000" stroke-width="1.5"/>
+      <rect x="712" y="68" width="114" height="22" rx="5" fill="#1e1b4b" fill-opacity="0.92" stroke="#facc15" stroke-width="1.1"/>
+      <text x="769" y="83" fill="#fef08a" font-size="11" font-weight="700" text-anchor="middle">▲ CR1 静止参考</text>
+      <rect x="248" y="50" width="302" height="54" rx="8" fill="#082f49" stroke="#3b82f6" stroke-width="1.6"/>
+      <text x="399" y="71" fill="#93c5fd" font-size="12" font-weight="700" text-anchor="middle">武汉市内最宽阔纯砌石/混凝土迎水大坡 (0%草)</text>
+      <text x="399" y="91" fill="#e0f2fe" font-size="11" text-anchor="middle">斜距 90~380 m · 出露高差 15~25 m · -6/0/+12°</text>`;
+    plan = `
+      <rect x="22" y="340" width="936" height="165" rx="10" fill="#0f172a" stroke="#263449" stroke-width="1.5"/>
+      <text x="38" y="363" fill="#93c5fd" font-size="13" font-weight="700">新洲道观河主坝西拐角：旅游大道柏油 0m 直推 + 扫南侧「青山秀水」纯砌石坡</text>
+      <polygon points="48,430 230,430 515,455 515,468 228,444 48,444" fill="#475569" stroke="#cbd5e1" stroke-width="1.5"/>
+      <polygon points="230,444 515,468 515,492 225,468" fill="#cbd5e1" stroke="#f8fafc" stroke-width="1.2"/>
+      <polygon points="230,430 515,455 515,402 230,382" fill="#166534" fill-opacity="0.65" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4,4"/>
+      <circle cx="222" cy="437" r="8" fill="#00f0ff" stroke="#fff" stroke-width="2"/>
+      <text x="128" y="422" fill="#00f0ff" font-size="11" font-weight="800" text-anchor="middle">★ P0 旅游大道西拐角</text>
+      <text x="372" y="482" fill="#0f172a" font-size="11" font-weight="800" text-anchor="middle">迎水纯砌石/混凝土坡 (√ 扫这里! 0%草)</text>
+      <text x="372" y="418" fill="#fca5a5" font-size="11" font-weight="700" text-anchor="middle">× 北侧下游草坡 (网格内是草, 避开!)</text>
+      <rect x="556" y="384" width="382" height="104" rx="8" fill="#141e33" stroke="#3b82f6" stroke-width="1.4"/>
+      <text x="572" y="407" fill="#93c5fd" font-size="12" font-weight="700">武汉市内兼顾“极易直达”与“大面积裸面”的优选</text>
+      <text x="572" y="428" fill="#e2e8f0" font-size="11.2">• 全程旅游柏油大道无门岗、小轿车直抵，免胶合板</text>
+      <text x="572" y="447" fill="#e2e8f0" font-size="11.2">• 迎水坡高差与斜面宽度均大于夏家寺/三姑井水库</text>
+      <text x="572" y="466" fill="#fde047" font-size="11.2">• 旅游大道偶有过车，前后 20m 务必摆反光锥筒！</text>`;
+  } else if (s.schematicType === "yuanjisi") {
+    profile = `
+      <polygon points="0,252 430,252 468,252 545,204 680,145 855,118 980,118 980,298 0,298" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+      <polygon points="468,252 545,204 680,145 855,118 855,134 686,160 554,216 485,258" fill="#e2e8f0" stroke="#ffffff" stroke-width="2.2"/>
+      <rect x="468" y="244" width="512" height="18" fill="#0e7490" fill-opacity="0.58"/>
+      <line x1="468" y1="244" x2="980" y2="244" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="6,4"/>
+      <text x="860" y="259" fill="#bae6fd" font-size="11" font-weight="700" text-anchor="middle">新加固 650 m 纯白混凝土面板迎水坡（0% 草皮）</text>
+      ${drawSUV(22, 178, "环湖路西端直停")}
+      <line x1="150" y1="224" x2="215" y2="224" stroke="#4ade80" stroke-width="2.2" marker-start="url(#arrG)" marker-end="url(#arrG)"/>
+      <text x="182" y="214" fill="#86efac" font-size="11" font-weight="700" text-anchor="middle">0m 尾门直卸</text>
+      ${drawYellowCart(242, 171, false)}
+      <polygon points="301,164 550,204 850,120" fill="url(#beamGrad)"/>
+      <line x1="301" y1="164" x2="575" y2="188" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="301" y1="164" x2="690" y2="142" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="301" y1="164" x2="848" y2="119" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <polygon points="622,158 613,172 631,172" fill="#facc15" stroke="#000" stroke-width="1.5"/>
+      <rect x="556" y="120" width="114" height="22" rx="5" fill="#1e1b4b" fill-opacity="0.92" stroke="#facc15" stroke-width="1.1"/>
+      <text x="613" y="135" fill="#fef08a" font-size="11" font-weight="700" text-anchor="middle">▲ CR2 测微角反</text>
+      <polygon points="762,121 753,135 771,135" fill="#facc15" stroke="#000" stroke-width="1.5"/>
+      <rect x="708" y="84" width="114" height="22" rx="5" fill="#1e1b4b" fill-opacity="0.92" stroke="#facc15" stroke-width="1.1"/>
+      <text x="765" y="99" fill="#fef08a" font-size="11" font-weight="700" text-anchor="middle">▲ CR1 静止参考</text>
+      <rect x="252" y="50" width="300" height="54" rx="8" fill="#082f49" stroke="#14b8a6" stroke-width="1.6"/>
+      <text x="402" y="71" fill="#5eead4" font-size="12" font-weight="700" text-anchor="middle">黄陂院基寺：新加固纯白混凝土面板 (59 min!)</text>
+      <text x="402" y="91" fill="#e0f2fe" font-size="11" text-anchor="middle">斜距 80~360 m · 彻底绕开下游鱼塘 · -6/0/+12°</text>`;
+    plan = `
+      <rect x="22" y="340" width="936" height="165" rx="10" fill="#0f172a" stroke="#263449" stroke-width="1.5"/>
+      <text x="38" y="363" fill="#5eead4" font-size="13" font-weight="700">反客为主策略：绕开东南下游鱼塘草坡，在西端环湖柏油路斜扫 650m 纯白混凝土迎水坡</text>
+      <rect x="44" y="386" width="435" height="98" rx="8" fill="#141e33" stroke="#14b8a6" stroke-width="1.4"/>
+      <text x="60" y="409" fill="#5eead4" font-size="12" font-weight="700">① 西端半岛环湖路 0m 推小车方案</text>
+      <text x="60" y="430" fill="#e2e8f0" font-size="11.2">• 武大出发 59 min 直抵西端公共环湖路拐角，免垫胶合板</text>
+      <text x="60" y="449" fill="#e2e8f0" font-size="11.2">• 2020 后除险加固全新纯白混凝土面板，Ku 强反射极齐整</text>
+      <text x="60" y="468" fill="#fde047" font-size="11.2">• 视场纳入东侧混凝土闸房与护栏杆塔增强高程层析</text>
+      <rect x="500" y="386" width="438" height="98" rx="8" fill="#141e33" stroke="#f59e0b" stroke-width="1.4"/>
+      <text x="516" y="409" fill="#fde68a" font-size="12" font-weight="700">② 水源地文明作业与安全提示</text>
+      <text x="516" y="430" fill="#e2e8f0" font-size="11.2">• 严禁驶入水库管理所内部闸室院区，公共路边放锥筒作业</text>
+      <text x="516" y="449" fill="#e2e8f0" font-size="11.2">• 属重要饮用水源地，角反底座干净轻放，撤场零垃圾遗留</text>
+      <text x="516" y="468" fill="#86efac" font-size="11.2">• workMask 框选北侧混凝土带，完全屏蔽东南鱼塘与草坡</text>`;
+  } else if (s.schematicType === "sangujing") {
+    profile = `
+      <polygon points="0,250 385,250 415,274 615,274 655,212 775,168 915,156 980,156 980,298 0,298" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+      <polygon points="625,256 655,212 775,168 915,156 915,170 780,182 664,224 640,262" fill="#cbd5e1" stroke="#f8fafc" stroke-width="2"/>
+      <rect x="400" y="252" width="235" height="22" fill="#0e7490" fill-opacity="0.65" stroke="#38bdf8" stroke-width="1.2"/>
+      <text x="518" y="267" fill="#cffafe" font-size="10.5" font-weight="700" text-anchor="middle">90° L 弯平静库水（正交视野开阔）</text>
+      ${drawSUV(22, 176, "西堤柏油直停")}
+      <line x1="150" y1="222" x2="215" y2="222" stroke="#4ade80" stroke-width="2.2" marker-start="url(#arrG)" marker-end="url(#arrG)"/>
+      <text x="182" y="212" fill="#86efac" font-size="11" font-weight="700" text-anchor="middle">0m 直推小车</text>
+      ${drawYellowCart(242, 169, false)}
+      <polygon points="301,162 652,212 910,158" fill="url(#beamGrad)"/>
+      <line x1="301" y1="162" x2="665" y2="208" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="301" y1="162" x2="775" y2="168" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="301" y1="162" x2="905" y2="157" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <polygon points="735,171 726,185 744,185" fill="#facc15" stroke="#000" stroke-width="1.5"/>
+      <rect x="668" y="134" width="114" height="22" rx="5" fill="#1e1b4b" fill-opacity="0.92" stroke="#facc15" stroke-width="1.1"/>
+      <text x="725" y="149" fill="#fef08a" font-size="11" font-weight="700" text-anchor="middle">▲ CR2 测微角反</text>
+      <polygon points="845,148 836,162 854,162" fill="#facc15" stroke="#000" stroke-width="1.5"/>
+      <rect x="792" y="112" width="114" height="22" rx="5" fill="#1e1b4b" fill-opacity="0.92" stroke="#facc15" stroke-width="1.1"/>
+      <text x="849" y="127" fill="#fef08a" font-size="11" font-weight="700" text-anchor="middle">▲ CR1 静止参考</text>
+      <rect x="260" y="50" width="306" height="54" rx="8" fill="#082f49" stroke="#22d3ee" stroke-width="1.6"/>
+      <text x="413" y="71" fill="#67e8f9" font-size="12" font-weight="700" text-anchor="middle">全武汉最近水库 (53 min) · 45°~65° 非掠射大视角!</text>
+      <text x="413" y="91" fill="#e0f2fe" font-size="11" text-anchor="middle">斜距 110~380 m · 高差 8~12 m · 近郊小车首秀练手场</text>`;
+    plan = `
+      <rect x="22" y="340" width="936" height="165" rx="10" fill="#0f172a" stroke="#263449" stroke-width="1.5"/>
+      <text x="38" y="363" fill="#67e8f9" font-size="13" font-weight="700">俯视 90° L 型直角西堤优势：告别掠射弱回波，近正交直扫 350 m 主坝迎水砌石坡</text>
+      <rect x="65" y="384" width="22" height="106" fill="#475569" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="65" y="472" width="420" height="18" fill="#475569" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="87" y="456" width="398" height="16" fill="#cbd5e1" stroke="#f8fafc" stroke-width="1.2"/>
+      <circle cx="76" cy="404" r="8" fill="#00f0ff" stroke="#fff" stroke-width="2"/>
+      <line x1="82" y1="408" x2="210" y2="462" stroke="#00f0ff" stroke-width="1.6" stroke-dasharray="5,4"/>
+      <line x1="82" y1="408" x2="380" y2="462" stroke="#00f0ff" stroke-width="1.6" stroke-dasharray="5,4"/>
+      <text x="155" y="406" fill="#00f0ff" font-size="11" font-weight="800">★ P0 西堤突出柏油路</text>
+      <text x="295" y="446" fill="#86efac" font-size="11" font-weight="700" text-anchor="middle">45°~65° 近正交大入射角直扫主坝砌石坡!</text>
+      <rect x="526" y="384" width="412" height="104" rx="8" fill="#141e33" stroke="#22d3ee" stroke-width="1.4"/>
+      <text x="542" y="407" fill="#67e8f9" font-size="12" font-weight="700">最适合作为「第 1 趟户外黄色小车演练场」</text>
+      <text x="542" y="428" fill="#e2e8f0" font-size="11.2">• 距武大仅 53 min，堤顶人少车少、光滑柏油免垫胶合板</text>
+      <text x="542" y="447" fill="#e2e8f0" font-size="11.2">• L 型直角视野极佳，极易锁定左右对称刚性锚点（低 GDOP）</text>
+      <text x="542" y="466" fill="#fde047" font-size="11.2">• 诚实定位：高差偏矮（8~12m），测高差大戏首选水1/水2/坡1</text>`;
   } else {
     profile = `
       <polygon points="0,148 370,148 410,196 440,196 480,242 515,242 555,280 630,280 670,238 700,238 740,192 770,192 812,146 842,146 890,98 980,98 980,305 0,305" fill="#334155" stroke="#94a3b8" stroke-width="2"/>

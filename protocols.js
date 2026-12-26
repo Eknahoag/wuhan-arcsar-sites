@@ -354,54 +354,206 @@ window.ARCSAR_PROTOCOLS = (function() {
         crWalkNote: "操作员 B 在观景台侧翼开阔处（无游客遮挡、居中 ±10° 范围）安放 CR1/CR2"
       }),
       chalkRows: TRIPOD_CHALK_ROWS
+    },
+
+    lushui_dam: {
+      siteId: "lushui_dam",
+      mode: "cart",
+      usePlywood: false,
+      modeBadge: "49m 纯混凝土重力坝 · 高速直达黄色小车高坝首选",
+      missionTitle: "赤壁陆水大坝（三峡试验坝）「49 m 纯混凝土重力坝 + 零植被三维重定位 + c1·R」标杆实测",
+      scientificRole: "武汉都市圈 1.5 小时圈内唯一的 49 m 高纯预制混凝土重力坝（0% 草皮植被！），兼具「全程高速轻松直达、柏油/硬化地面免越野可用黄色小车」与「35–49 m 真实硬混凝土高差 + 8 孔钢闸门强散射」，是发表顶刊级大坝实测图的无争议首选！",
+      pitchAngles: ["-6°", "0°", "+12°"],
+      pitchReason: "西岸坝下硬化观景平台对视 49 m 全高混凝土重力坝体、8 孔闸门与坝顶启闭机架，-6°/0°/+12° 三档完整覆盖底部消力墩至坝顶钢构。",
+      bMaxFormula: "R0 ≈ 195 m ⇒ B_max = (0.65~0.80) × 195 × 0.0471 ≈ 6.0 ~ 7.3 m（全天首站建库 1 次免重标！）",
+      apsPolicy: "开启线性大气项 c1·R（斜距 100~310 m，且大坝上下游湿气存在微梯度）；49 m 高混凝土立体结构使 VIF(tz) 极低、垂向高差极易解耦！",
+      workMaskSpec: "rngMask: [95, 320] m；框选混凝土重力坝全立面与泄洪闸墩，剔除近距下游泄水河面多径区；严格留出 CR1/CR2。",
+      crewA: "操作员 A（西岸主题公园硬化平台端）：负责黄色小车 19 步单变量双闭环采集、90s 锁刹静置计时、与景区友好沟通及记录表填报。",
+      crewB: "操作员 B（混凝土坝体侧翼硬地端）：在西侧混凝土安全台面布放 CR1/CR2，对讲机同步拧 6 次 CR2 并协助引导零星游客勿挡主波束。",
+      timeBudget: [
+        { phase: "高速直达停车 + 报备推车就位", min: "25 min", desc: "停西岸主题公园 P 位 → 硬化路直推黄色小车至观景台（免胶合板！）" },
+        { phase: "模块 1 · 首站 3 档建库", min: "16 min", desc: "-6° / 0° / +12° / 0° 归零锁死（13 帧，拍刻度与侧影照）" },
+        { phase: "模块 2 · 刚性 6 孔闭环", min: "26 min", desc: "X2 → X2(+3.5cm 唯一升降) → X4 → X5 → X3 → X1 → X0 死锁（21 帧）" },
+        { phase: "模块 3 · 硬化路推车闭环", min: "26 min", desc: "原地 10° 偏航 + 2D 闭环 + 3m 重返框 SOP + 超临界告警（20~23 帧）" },
+        { phase: "收工量尺与导出归档", min: "12 min", desc: "量美纹胶带标记 L1~L7/R1~R7 → 撕除胶带无痕撤场 + 导出 Excel/CSV" }
+      ],
+      defaultMeta: {
+        siteName: "赤壁 · 陆水水库主坝（三峡试验混凝土重力坝） (水1)",
+        supportMode: "黄色升降小车 · 景区硬化路面直推（免胶合板！）",
+        H0: "72.7", holePitch: "10.16", baseWidth: "80.0",
+        cr2L0: "2.00", cr2Dir: "push",
+        cr1R: "225", cr1DH: "24", cr1Elev: "6.1",
+        cr2R: "145", cr2DH: "10", cr2Elev: "4.0",
+        p0Box: "硬化平台美纹胶带标 30×30cm P0 框（景区环保无痕）"
+      },
+      steps: makeCartSteps({
+        pitchList: ["-6°", "0°", "+12°"],
+        usePlywood: false,
+        crWalkNote: "操作员 B 在混凝土重力坝西侧安全台面安放 CR1/CR2（远离下游水雾，居中心 ±10°）"
+      }),
+      chalkRows: CART_CHALK_ROWS
+    },
+
+    daoguanhe_dam: {
+      siteId: "daoguanhe_dam",
+      mode: "cart",
+      usePlywood: false,
+      modeBadge: "旅游柏油大道 0m 直推 · 武汉市内最高差水库迎水大坡",
+      missionTitle: "新洲道观河主坝「旅游柏油大道 0 m 卸小车 + 宽阔纯块石/混凝土迎水大坡」实测",
+      scientificRole: "在武汉市域内彻底摆脱矿坑泥路与门岗烦恼：沿着平滑双车道旅游大道 0 m 尾门直卸黄色小车，斜扫长达 420 m、斜面展宽 45~55 m 的 0% 草皮纯块石/混凝土迎水护坡（“青山秀水”坡面），兼顾极佳可达性与 15~25 m 真实水工高差。",
+      pitchAngles: ["-6°", "0°", "+12°"],
+      pitchReason: "西拐角旅游柏油路位于坝顶高程，采用 -6°/0°/+12° 三档兼顾下倾 15~25 m 的迎水纯砌石大坡与坝顶混凝土防浪墙/灯柱。",
+      bMaxFormula: "R0 ≈ 215 m ⇒ B_max = (0.65~0.80) × 215 × 0.0471 ≈ 6.6 ~ 8.1 m（全天首站建库 1 次免重标！）",
+      apsPolicy: "开启线性大气 c1·R（斜距 90~380 m）；务必将坝顶防浪墙、启闭建筑与灯柱一并纳入视场降低 VIF(tz)。",
+      workMaskSpec: "严格框选南侧迎水纯块石/混凝土护坡（0% 草皮）；在 azMask 中彻底剔除北侧下游草皮坡（虽有白色网格但格内是草）！",
+      crewA: "操作员 A（旅游大道西拐角雷达端）：先在公路前后 20 m 摆反光锥筒，0 m 卸小车执行 19 步单变量双闭环与 90s 静置计时。",
+      crewB: "操作员 B（迎水石坡角反端）：沿干砌石坡步行至水面以上 ≥4 m 干燥平石面布放 CR1/CR2，对讲机同步执行 6 次 CR2 精密拧尺。",
+      timeBudget: [
+        { phase: "锥筒布防 + 0m 尾门直卸", min: "18 min", desc: "免胶合板！旅游柏油大道直卸黄色小车 + 迎水石坡放 CR1/CR2" },
+        { phase: "模块 1 · 首站 3 档建库", min: "16 min", desc: "-6° / 0° / +12° / 0° 归零锁死（13 帧，拍刻度照留证）" },
+        { phase: "模块 2 · 刚性 6 孔闭环", min: "26 min", desc: "X2 → X2(+3.5cm 唯一升降) → X4 → X5 → X3 → X1 → X0 死锁（21 帧）" },
+        { phase: "模块 3 · 柏油丝滑推车闭环", min: "26 min", desc: "光滑柏油原地偏航 + 2D 闭环 + 3m 重返框 SOP + 告警压测（20~23 帧）" },
+        { phase: "收工量尺与快速装车", min: "10 min", desc: "量测粉笔点 L1~L7/R1~R7 → 导出 Excel/CSV → 极速撤场" }
+      ],
+      defaultMeta: {
+        siteName: "新洲 · 道观河水库主坝（旅游大道西拐角） (水2)",
+        supportMode: "黄色升降小车 · 旅游柏油大道 0m 直推（免胶合板！）",
+        H0: "72.7", holePitch: "10.16", baseWidth: "80.0",
+        cr2L0: "2.00", cr2Dir: "push",
+        cr1R: "255", cr1DH: "-12", cr1Elev: "-2.7",
+        cr2R: "135", cr2DH: "-7", cr2Elev: "-3.0",
+        p0Box: "西拐角柏油路粉笔画 30×30cm P0 框 + 锥筒警示"
+      },
+      steps: makeCartSteps({
+        pitchList: ["-6°", "0°", "+12°"],
+        usePlywood: false,
+        crWalkNote: "操作员 B 沿南侧迎水块石坡在高出水位 ≥4m 干石面安放 CR1/CR2（严避北侧下游草坡）"
+      }),
+      chalkRows: CART_CHALK_ROWS
+    },
+
+    yuanjisi_dam: {
+      siteId: "yuanjisi_dam",
+      mode: "cart",
+      usePlywood: false,
+      modeBadge: "环湖柏油路 0m 直推 · 新加固 650m 纯白混凝土面板",
+      missionTitle: "黄陂院基寺主坝（59 min 直达）「新加固纯白混凝土迎水面板 + 零鱼塘绕避」实测",
+      scientificRole: "距武汉大学不到 1 小时车程，采用“绕开下游鱼塘、从西端环湖柏油路斜扫北侧新加固纯白混凝土迎水护坡”的巧妙站位，获得长达 650 m、0% 植被的极齐整强反射混凝土坝面，极适合作为市内日常重复外业试验场！",
+      pitchAngles: ["-6°", "0°", "+12°"],
+      pitchReason: "西端半岛环湖路俯/平视北侧 650 m 纯白混凝土迎水护坡与东侧混凝土闸房、护栏，采用 -6°/0°/+12° 三档标定。",
+      bMaxFormula: "R0 ≈ 240 m ⇒ B_max = (0.65~0.80) × 240 × 0.0471 ≈ 7.3 ~ 9.0 m（单库管全天！）",
+      apsPolicy: "开启线性大气 c1·R（斜距 80~360 m）；同步把坝顶防浪墙与东侧闸房结构纳入工作区以增强高程梯度。",
+      workMaskSpec: "严格框选北侧亮白纯混凝土迎水面板（Az ≈ 62°）；彻底掩膜剔除东南侧下游草皮坡与精养鱼塘！",
+      crewA: "操作员 A（西端环湖柏油路端）：公共路边摆放反光锥筒，0 m 卸黄色小车完成全套 19 步控制变量流程（不进管理所院区）。",
+      crewB: "操作员 B（迎水混凝土坡面端）：轻步走至干燥混凝土面板（离水面 ≥3 m）安放 CR1/CR2，对讲机配合完成 6 次精密拧尺，零垃圾遗留。",
+      timeBudget: [
+        { phase: "59 min 直抵 + 0m 卸车", min: "18 min", desc: "环湖柏油路停靠放锥筒 → 0m 推下黄色小车 + 放 CR1/CR2" },
+        { phase: "模块 1 · 首站 3 档建库", min: "16 min", desc: "-6° / 0° / +12° / 0° 归零锁死（13 帧）" },
+        { phase: "模块 2 · 刚性 6 孔闭环", min: "26 min", desc: "X2 → X2(+3.5cm 唯一升降) → X4 → X5 → X3 → X1 → X0 死锁（21 帧）" },
+        { phase: "模块 3 · 柏油推车闭环", min: "26 min", desc: "原地偏航 + 2D 闭环 + 3m 重返框 SOP + 超临界告警（20~23 帧）" },
+        { phase: "收工量尺与无痕撤场", min: "10 min", desc: "量测 L1~L7/R1~R7 → 导出 Excel/CSV → 饮用水源地零残留撤离" }
+      ],
+      defaultMeta: {
+        siteName: "黄陂 · 院基寺水库主坝（环湖路混凝土面板） (水3)",
+        supportMode: "黄色升降小车 · 环湖柏油路 0m 直推（免胶合板！）",
+        H0: "72.7", holePitch: "10.16", baseWidth: "80.0",
+        cr2L0: "2.00", cr2Dir: "push",
+        cr1R: "310", cr1DH: "-9", cr1Elev: "-1.7",
+        cr2R: "195", cr2DH: "-6.5", cr2Elev: "-1.9",
+        p0Box: "环湖柏油路粉笔画 30×30cm P0 框 + 锥筒"
+      },
+      steps: makeCartSteps({
+        pitchList: ["-6°", "0°", "+12°"],
+        usePlywood: false,
+        crWalkNote: "操作员 B 在北侧纯白混凝土迎水坡高于水面 ≥3m 干燥处安放 CR1/CR2（饮用水源文明作业）"
+      }),
+      chalkRows: CART_CHALK_ROWS
+    },
+
+    sangujing_dam: {
+      siteId: "sangujing_dam",
+      mode: "cart",
+      usePlywood: false,
+      modeBadge: "53 min 最近水库 · 90° L 弯西堤近正交柏油首秀场",
+      missionTitle: "黄陂三姑井主坝（西堤 90° 直角弯）「53 min 最近柏油直推 + 45°~65° 正交视角」演练",
+      scientificRole: "全武汉离武大最近（仅 53 min）、且罕见具备 90° 垂直突出西堤的水库：站在西堤柏油路上可获 45°~65° 近正交大入射角直扫 350 m 主坝砌石迎水坡（信噪比与横向 GDOP 远优于常规掠射！），是把整台黄色小车第一次拉出校门跑通户外全链路的绝佳轻松练手场！",
+      pitchAngles: ["-6°", "0°", "+12°"],
+      pitchReason: "西堤柏油路平/微俯视东侧 350 m 砌石主坝，采用 -6°/0°/+12° 三档标定并检验长距 200~380 m 线性大气 c1·R。",
+      bMaxFormula: "R0 ≈ 260 m ⇒ B_max = (0.65~0.80) × 260 × 0.0471 ≈ 8.0 ~ 9.8 m（全天免重标！）",
+      apsPolicy: "开启 c1·R 验证长距大气；注意本坝高差偏小（8~12 m），主要考核水平双闭环、偏航、3m 重返 SOP 与大气斜率，大高差三维解耦请叠加水1/水2/坡1。",
+      workMaskSpec: "rngMask: [110, 390] m；框选东侧主坝迎水纯砌石护坡与堤顶护栏，剔除南侧下游草皮与农田。",
+      crewA: "操作员 A（西堤直道柏油端）：西堤安静少车，直接 0 m 卸下黄色小车，轻松跑通全套 19 步流程。",
+      crewB: "操作员 B（东侧主坝迎水砌石端）：步行约 350 m 至主坝干燥砌石护坡（离水面 ≥3 m）安放 CR1/CR2，对讲同步拧 6 次 CR2。",
+      timeBudget: [
+        { phase: "53 min 直抵西堤 + 0m 卸车", min: "18 min", desc: "免胶合板！安静柏油堤顶直接推下黄色小车 + 放 CR1/CR2" },
+        { phase: "模块 1 · 首站 3 档建库", min: "16 min", desc: "-6° / 0° / +12° / 0° 归零锁死（13 帧）" },
+        { phase: "模块 2 · 刚性 6 孔闭环", min: "26 min", desc: "X2 → X2(+3.5cm) → X4 → X5 → X3 → X1 → X0 死锁（21 帧）" },
+        { phase: "模块 3 · 堤顶丝滑推车闭环", min: "26 min", desc: "原地 10° 偏航 + 2D 闭环 + 3m 重返 SOP + 超临界告警（20~23 帧）" },
+        { phase: "收工量尺与轻松返校", min: "10 min", desc: "量测 L1~L7/R1~R7 → 导出 Excel/CSV → 53 min 轻松回武大" }
+      ],
+      defaultMeta: {
+        siteName: "黄陂 · 三姑井水库主坝（西堤 90° L弯） (水5)",
+        supportMode: "黄色升降小车 · 西堤光滑柏油 0m 直推（免胶合板！）",
+        H0: "72.7", holePitch: "10.16", baseWidth: "80.0",
+        cr2L0: "2.00", cr2Dir: "push",
+        cr1R: "335", cr1DH: "-6", cr1Elev: "-1.0",
+        cr2R: "210", cr2DH: "-5", cr2Elev: "-1.4",
+        p0Box: "西堤柏油路粉笔画 30×30cm P0 框 + L0,R0"
+      },
+      steps: makeCartSteps({
+        pitchList: ["-6°", "0°", "+12°"],
+        usePlywood: false,
+        crWalkNote: "操作员 B 绕西 L 角步行约 350m 至主坝迎水干砌石坡（离水 ≥3m）安放 CR1/CR2"
+      }),
+      chalkRows: CART_CHALK_ROWS
     }
   };
 
   // Equipment Packing Checklist Catalog (site-aware tagging: req | opt | skip)
-  // Modes: cart_ply (①A, ①B), cart_asph (③), tripod_wild (②), tripod_park (④)
+  // Modes: cart_ply (坡1, 坡2), cart_asph (水2, 水3, 水4, 水5), cart_park (水1 陆水), tripod_wild (坡3), tripod_park (坡4)
   const EQUIPMENT_CATALOG = [
     {
       catId: "radar", catName: "A. 核心雷达与野外供电采集组", catIcon: "📡",
       items: [
-        { id: "eq_radar",   name: "16.85 GHz 商用转臂式 Arc-SAR 主机（23100084）", spec: "出发前查 0° 俯仰定位孔螺丝、旋转臂紧固及镜头无异物", req: { cart_ply: "req", cart_asph: "req", tripod_wild: "req", tripod_park: "req" } },
-        { id: "eq_power",   name: "大容量户外移动电源（1–2 kWh + 220V 纯正弦波逆变）", spec: "野外矿坑/大坝无市电！满电确保连续供电 ≥4 小时（含备用原装电池）", req: { cart_ply: "req", cart_asph: "req", tripod_wild: "req", tripod_park: "req" } },
-        { id: "eq_laptop",  name: "满电采集笔记本电脑 + 备用充电宝/车载逆变器", spec: "提前清出 ≥20 GB 硬盘空间、核对北京时间同步、关闭自动休眠", req: { cart_ply: "req", cart_asph: "req", tripod_wild: "req", tripod_park: "req" } },
-        { id: "eq_lan",     name: "超五类/六类屏蔽网线 ×2（主用 5m + 备用 1 根）", spec: "推车移动时留足松弛余量，防止拉扯网口引发采集掉帧", req: { cart_ply: "req", cart_asph: "req", tripod_wild: "req", tripod_park: "req" } },
-        { id: "eq_shade",   name: "防晒遮光罩 / 折叠小凳 / 应急防雨塑料布", spec: "户外强光下看清电脑实时成像图，突遇微雨迅速遮盖主机", req: { cart_ply: "opt", cart_asph: "opt", tripod_wild: "opt", tripod_park: "opt" } }
+        { id: "eq_radar",   name: "16.85 GHz 商用转臂式 Arc-SAR 主机（23100084）", spec: "出发前查 0° 俯仰定位孔螺丝、旋转臂紧固及镜头无异物", req: { cart_ply: "req", cart_asph: "req", cart_park: "req", tripod_wild: "req", tripod_park: "req" } },
+        { id: "eq_power",   name: "大容量户外移动电源（1–2 kWh + 220V 纯正弦波逆变）", spec: "野外矿坑/大坝无市电！满电确保连续供电 ≥4 小时（含备用原装电池）", req: { cart_ply: "req", cart_asph: "req", cart_park: "req", tripod_wild: "req", tripod_park: "req" } },
+        { id: "eq_laptop",  name: "满电采集笔记本电脑 + 备用充电宝/车载逆变器", spec: "提前清出 ≥20 GB 硬盘空间、核对北京时间同步、关闭自动休眠", req: { cart_ply: "req", cart_asph: "req", cart_park: "req", tripod_wild: "req", tripod_park: "req" } },
+        { id: "eq_lan",     name: "超五类/六类屏蔽网线 ×2（主用 5m + 备用 1 根）", spec: "推车移动时留足松弛余量，防止拉扯网口引发采集掉帧", req: { cart_ply: "req", cart_asph: "req", cart_park: "req", tripod_wild: "req", tripod_park: "req" } },
+        { id: "eq_shade",   name: "防晒遮光罩 / 折叠小凳 / 应急防雨塑料布", spec: "户外强光下看清电脑实时成像图，突遇微雨迅速遮盖主机", req: { cart_ply: "opt", cart_asph: "opt", cart_park: "opt", tripod_wild: "opt", tripod_park: "opt" } }
       ]
     },
     {
       catId: "platform", catName: "B. 承载平台与重定位机械结构组（按场地自动适配）", catIcon: "🚜",
       items: [
-        { id: "eq_cart",    name: "黄色 8×4 钻孔液压剪叉升降平台小车（~50 kg）", spec: "出发前检查四轮万向刹紧固度与液压泄压阀无缓沉漏油", req: { cart_ply: "req", cart_asph: "req", tripod_wild: "skip", tripod_park: "skip" } },
-        { id: "eq_plate",   name: "3D 打印黑色多孔底板 + 4 套 M12 螺栓螺母 + 扳手 ×2", spec: "核查 V2 TPU 垫片无开裂；全程正装，户外无需带前伸悬臂架", req: { cart_ply: "req", cart_asph: "req", tripod_wild: "skip", tripod_park: "skip" } },
-        { id: "eq_plywood", name: "2 块 1.2×1.2 m × 18 mm 覆膜胶合板 + 4 块橡胶防溜轮楔", spec: "矿区压实碎石平盘必带！拼成 2.4 m 丝滑轨道且防小脚轮卡石", req: { cart_ply: "req", cart_asph: "skip", tripod_wild: "skip", tripod_park: "skip" } },
-        { id: "eq_weight",  name: "平台车左端防倾覆配重块（或压放户外电源箱）", spec: "雷达移孔至右端 X4/X5 时压在车体另一侧，彻底消除悬臂偏重", req: { cart_ply: "req", cart_asph: "req", tripod_wild: "skip", tripod_park: "skip" } },
-        { id: "eq_tripod",  name: "重型测量三脚架（带水准气泡 + 摇臂升降中轴）+ 转接法兰", spec: "泥路/林间台阶场地替代 50kg 黄色小车；中轴用于 ΔZ=+4cm 垂向验证", req: { cart_ply: "opt", cart_asph: "skip", tripod_wild: "req", tripod_park: "req" } },
-        { id: "eq_pad",     name: "三脚架脚钉防滑垫 / 小铁锤（土石地稳固脚钉）", spec: "防止软土缓沉引发分钟级假位移，石板观景台保护地面不刮花", req: { cart_ply: "skip", cart_asph: "skip", tripod_wild: "req", tripod_park: "req" } }
+        { id: "eq_cart",    name: "黄色 8×4 钻孔液压剪叉升降平台小车（~50 kg）", spec: "出发前检查四轮万向刹紧固度与液压泄压阀无缓沉漏油", req: { cart_ply: "req", cart_asph: "req", cart_park: "req", tripod_wild: "skip", tripod_park: "skip" } },
+        { id: "eq_plate",   name: "3D 打印黑色多孔底板 + 4 套 M12 螺栓螺母 + 扳手 ×2", spec: "核查 V2 TPU 垫片无开裂；全程正装，户外无需带前伸悬臂架", req: { cart_ply: "req", cart_asph: "req", cart_park: "req", tripod_wild: "skip", tripod_park: "skip" } },
+        { id: "eq_plywood", name: "2 块 1.2×1.2 m × 18 mm 覆膜胶合板 + 4 块橡胶防溜轮楔", spec: "矿区压实碎石平盘必带！光滑柏油水库大坝完全免带", req: { cart_ply: "req", cart_asph: "skip", cart_park: "skip", tripod_wild: "skip", tripod_park: "skip" } },
+        { id: "eq_weight",  name: "平台车左端防倾覆配重块（或压放户外电源箱）", spec: "雷达移孔至右端 X4/X5 时压在车体另一侧，彻底消除悬臂偏重", req: { cart_ply: "req", cart_asph: "req", cart_park: "req", tripod_wild: "skip", tripod_park: "skip" } },
+        { id: "eq_tripod",  name: "重型测量三脚架（带水准气泡 + 摇臂升降中轴）+ 转接法兰", spec: "泥路/林间台阶场地必带；景区大坝若不便推小车亦可作为灵活备选", req: { cart_ply: "opt", cart_asph: "skip", cart_park: "opt", tripod_wild: "req", tripod_park: "req" } },
+        { id: "eq_pad",     name: "三脚架脚钉防滑垫 / 小铁锤（土石地稳固脚钉）", spec: "防止软土缓沉引发分钟级假位移，石板观景台保护地面不刮花", req: { cart_ply: "skip", cart_asph: "skip", cart_park: "skip", tripod_wild: "req", tripod_park: "req" } }
       ]
     },
     {
       catId: "targets", catName: "C. 双角反射器与外部真值量测工具组", catIcon: "📐",
       items: [
-        { id: "eq_cr1",     name: "静止大角反射器 CR1 + 稳固脚架/防风沙袋", spec: "全天零触碰，作为 0.00 mm 虚警基准（严格留出不入解）", req: { cart_ply: "req", cart_asph: "req", tripod_wild: "req", tripod_park: "req" } },
-        { id: "eq_cr2",     name: "移动小角反射器 CR2 + 精密螺旋测微滑台 + 干燥平垫板", spec: "★出发前检查滑台剩余行程 ≥11 mm！滑台底座压实放平防晃", req: { cart_ply: "req", cart_asph: "req", tripod_wild: "req", tripod_park: "req" } },
-        { id: "eq_laser",   name: "手持激光测距仪（带仰角测倾功能，量程 ≥300 m）", spec: "实测 CR1/CR2 及岩壁特征点斜距 R、高差 ΔH 与外部真实仰角", req: { cart_ply: "req", cart_asph: "req", tripod_wild: "req", tripod_park: "req" } },
-        { id: "eq_tape",    name: "5 m 钢卷尺（毫米刻度）+ 30 m 皮尺", spec: "量步 07 台高 H（精度 ≤0.5 mm）与收工后 L1~L7/P1~P7 地面坐标", req: { cart_ply: "req", cart_asph: "req", tripod_wild: "req", tripod_park: "req" } },
-        { id: "eq_chalk",   name: "粉笔 + 美纹纸胶带 + 粗头油性记号笔（+ 自喷漆备选）", spec: "画 30×30cm P0 驻车框与 L/R 基准角点（景区观景台务必用美纹胶带！）", req: { cart_ply: "req", cart_asph: "req", tripod_wild: "req", tripod_park: "req" } },
-        { id: "eq_inclin",  name: "手机水平倾角仪 App（或小型数字水平盒 ±0.1°）", spec: "上场核查路面/胶合板倾角 ≤1.0°（免倾角仪红线！）", req: { cart_ply: "req", cart_asph: "req", tripod_wild: "req", tripod_park: "req" } },
-        { id: "eq_ts",      name: "全站仪 + 棱镜（选带，用于发表论文级外部真值互检）", spec: "架在侧后方 4~5 m 处独立复核雷达中心 3D 坐标与角反位移真值", req: { cart_ply: "opt", cart_asph: "opt", tripod_wild: "opt", tripod_park: "opt" } }
+        { id: "eq_cr1",     name: "静止大角反射器 CR1 + 稳固脚架/防风沙袋", spec: "全天零触碰，作为 0.00 mm 虚警基准（严格留出不入解）", req: { cart_ply: "req", cart_asph: "req", cart_park: "req", tripod_wild: "req", tripod_park: "req" } },
+        { id: "eq_cr2",     name: "移动小角反射器 CR2 + 精密螺旋测微滑台 + 干燥平垫板", spec: "★出发前检查滑台剩余行程 ≥11 mm！滑台底座压实放平防晃", req: { cart_ply: "req", cart_asph: "req", cart_park: "req", tripod_wild: "req", tripod_park: "req" } },
+        { id: "eq_laser",   name: "手持激光测距仪（带仰角测倾功能，量程 ≥300 m）", spec: "实测 CR1/CR2 及坝面/岩壁特征点斜距 R、高差 ΔH 与外部真实仰角", req: { cart_ply: "req", cart_asph: "req", cart_park: "req", tripod_wild: "req", tripod_park: "req" } },
+        { id: "eq_tape",    name: "5 m 钢卷尺（毫米刻度）+ 30 m 皮尺", spec: "量步 07 台高 H（精度 ≤0.5 mm）与收工后 L1~L7/P1~P7 地面坐标", req: { cart_ply: "req", cart_asph: "req", cart_park: "req", tripod_wild: "req", tripod_park: "req" } },
+        { id: "eq_chalk",   name: "粉笔 + 美纹纸胶带 + 粗头油性记号笔", spec: "画 30×30cm P0 驻车框与 L/R 角点（陆水/大冶景区务必用无痕美纹胶带！）", req: { cart_ply: "req", cart_asph: "req", cart_park: "req", tripod_wild: "req", tripod_park: "req" } },
+        { id: "eq_inclin",  name: "手机水平倾角仪 App（或小型数字水平盒 ±0.1°）", spec: "上场核查路面/胶合板倾角 ≤1.0°（免倾角仪红线！）", req: { cart_ply: "req", cart_asph: "req", cart_park: "req", tripod_wild: "req", tripod_park: "req" } },
+        { id: "eq_ts",      name: "全站仪 + 棱镜（选带，用于发表论文级外部真值互检）", spec: "架在侧后方 4~5 m 处独立复核雷达中心 3D 坐标与角反位移真值", req: { cart_ply: "opt", cart_asph: "opt", cart_park: "opt", tripod_wild: "opt", tripod_park: "opt" } }
       ]
     },
     {
       catId: "safety", catName: "D. 野外通联、准入证明与安全保障组", catIcon: "🦺",
       items: [
-        { id: "eq_radio",   name: "对讲机 ×2（满电，通信距离 ≥1 km）或免提蓝牙通话", spec: "百米采场/跨湖/坝坡同步下达 6 次拧 CR2 口令与避让过车极关键！", req: { cart_ply: "req", cart_asph: "req", tripod_wild: "req", tripod_park: "req" } },
-        { id: "eq_letter",  name: "武汉大学测绘学院科研外业测试函（纸质盖章 + 电子扫描件）", spec: "进乌龙泉矿区门岗或黄石矿山公园入园沟通的“通行证”", req: { cart_ply: "req", cart_asph: "opt", tripod_wild: "opt", tripod_park: "req" } },
-        { id: "eq_cones",   name: "反光安全背心 ×2 + 折叠反光交通锥筒 ×2", spec: "夏家寺坝顶公路或矿道边停靠作业必带！前后 20 m 设警示", req: { cart_ply: "opt", cart_asph: "req", tripod_wild: "opt", tripod_park: "opt" } },
-        { id: "eq_gloves",  name: "防滑登山鞋 + 防滑劳保手套 ×2", spec: "抬 50 kg 黄色小车上下后备箱、搬胶合板及攀爬采石碎石坡防刮伤", req: { cart_ply: "req", cart_asph: "req", tripod_wild: "req", tripod_park: "req" } },
-        { id: "eq_phone",   name: "双手机（1 部拍照留证俯仰刻度与 CR2 读数 + 1 部填网页记录表）", spec: "本网页离线缓存于浏览器 LocalStorage，山里弱网也能顺畅填表导出！", req: { cart_ply: "req", cart_asph: "req", tripod_wild: "req", tripod_park: "req" } },
-        { id: "eq_water",   name: "饮用水、保温热水、干粮与简易急救创可贴", spec: "矿区与水库周边少商铺，单趟实验含往返约 3.5~4.5 小时", req: { cart_ply: "req", cart_asph: "req", tripod_wild: "req", tripod_park: "req" } }
+        { id: "eq_radio",   name: "对讲机 ×2（满电，通信距离 ≥1 km）或免提蓝牙通话", spec: "百米大坝/采场同步下达 6 次拧 CR2 口令与避让过车极关键！", req: { cart_ply: "req", cart_asph: "req", cart_park: "req", tripod_wild: "req", tripod_park: "req" } },
+        { id: "eq_letter",  name: "武汉大学测绘学院科研外业测试函（纸质盖章 + 电子扫描件）", spec: "进乌龙泉矿区门岗、陆水三峡试验坝或黄石矿山公园沟通的“通行证”", req: { cart_ply: "req", cart_asph: "opt", cart_park: "req", tripod_wild: "opt", tripod_park: "req" } },
+        { id: "eq_cones",   name: "反光安全背心 ×2 + 折叠反光交通锥筒 ×2", spec: "道观河/院基寺/夏家寺/三姑井坝顶公路停靠作业必带！前后 20 m 设警示", req: { cart_ply: "opt", cart_asph: "req", cart_park: "opt", tripod_wild: "opt", tripod_park: "opt" } },
+        { id: "eq_gloves",  name: "防滑登山鞋 + 防滑劳保手套 ×2", spec: "抬 50 kg 黄色小车上下后备箱、搬设备及走石砌护坡防滑防刮伤", req: { cart_ply: "req", cart_asph: "req", cart_park: "req", tripod_wild: "req", tripod_park: "req" } },
+        { id: "eq_phone",   name: "双手机（1 部拍照留证俯仰刻度与 CR2 读数 + 1 部填网页记录表）", spec: "本网页离线缓存于浏览器 LocalStorage，山里弱网也能顺畅填表导出！", req: { cart_ply: "req", cart_asph: "req", cart_park: "req", tripod_wild: "req", tripod_park: "req" } },
+        { id: "eq_water",   name: "饮用水、保温热水、干粮与简易急救创可贴", spec: "水库与矿区周边商铺稀疏，单趟实验含往返约 3.5~5 小时", req: { cart_ply: "req", cart_asph: "req", cart_park: "req", tripod_wild: "req", tripod_park: "req" } }
       ]
     }
   ];
@@ -469,7 +621,8 @@ window.ARCSAR_PROTOCOLS = (function() {
 
   function siteReqMode(siteId) {
     if (siteId === "wulongquan_gezishan" || siteId === "wulongquan_main") return "cart_ply";
-    if (siteId === "xiajiasi_dam") return "cart_asph";
+    if (siteId === "lushui_dam") return "cart_park";
+    if (siteId === "xiajiasi_dam" || siteId === "daoguanhe_dam" || siteId === "yuanjisi_dam" || siteId === "sangujing_dam") return "cart_asph";
     if (siteId === "lingshan_west") return "tripod_wild";
     return "tripod_park";
   }
