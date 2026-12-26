@@ -1,0 +1,276 @@
+// Bespoke per-site engineering deployment SVG schematics (5 independent layouts)
+window.buildSiteSvg = function(s) {
+  const commonDefs = `
+    <defs>
+      <marker id="arrC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,1 L9,5 L0,9 z" fill="#38bdf8"/>
+      </marker>
+      <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,1 L9,5 L0,9 z" fill="#4ade80"/>
+      </marker>
+      <marker id="arrY" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,1 L9,5 L0,9 z" fill="#facc15"/>
+      </marker>
+      <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.22"/>
+        <stop offset="100%" stop-color="#00f0ff" stop-opacity="0.04"/>
+      </linearGradient>
+    </defs>`;
+
+  const drawSUV = (x, y, lbl) => `
+    <g transform="translate(${x},${y})">
+      <rect x="0" y="24" width="110" height="36" rx="7" fill="#1e3a8a" stroke="#93c5fd" stroke-width="2"/>
+      <polygon points="18,24 34,4 94,4 104,24" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.6"/>
+      <line x1="104" y1="8" x2="124" y2="-2" stroke="#93c5fd" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="24" cy="62" r="11" fill="#0f172a" stroke="#e2e8f0" stroke-width="2.5"/>
+      <circle cx="88" cy="62" r="11" fill="#0f172a" stroke="#e2e8f0" stroke-width="2.5"/>
+      <text x="55" y="45" fill="#eff6ff" font-size="11.5" font-weight="700" text-anchor="middle">${lbl}</text>
+    </g>`;
+
+  const drawYellowCart = (x, y, withBoard) => `
+    <g transform="translate(${x},${y})">
+      ${withBoard ? `
+        <rect x="-26" y="72" width="136" height="9" rx="2" fill="#d97706" stroke="#fef08a" stroke-width="1.5"/>
+        <text x="42" y="96" fill="#fde68a" font-size="11" font-weight="700" text-anchor="middle">2× 1.2m × 18mm 胶合板找平 + 防溜轮楔</text>
+      ` : `
+        <rect x="-32" y="72" width="150" height="9" rx="2" fill="#334155" stroke="#4ade80" stroke-width="1.5"/>
+        <text x="42" y="96" fill="#86efac" font-size="11" font-weight="700" text-anchor="middle">光滑柏油硬地 · 0m 直卸免垫板丝滑推行</text>
+      `}
+      <rect x="8" y="59" width="68" height="7" fill="#eab308" stroke="#fef08a" stroke-width="1.2"/>
+      <circle cx="17" cy="69" r="4.5" fill="#111827" stroke="#f8fafc" stroke-width="1.3"/>
+      <circle cx="67" cy="69" r="4.5" fill="#111827" stroke="#f8fafc" stroke-width="1.3"/>
+      <line x1="17" y1="59" x2="67" y2="25" stroke="#facc15" stroke-width="3"/>
+      <line x1="67" y1="59" x2="17" y2="25" stroke="#facc15" stroke-width="3"/>
+      <rect x="5" y="18" width="74" height="8" rx="1.5" fill="#eab308" stroke="#fef9c3" stroke-width="1.4"/>
+      <rect x="24" y="12" width="36" height="6" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/>
+      <rect x="37" y="-2" width="10" height="14" fill="#e2e8f0" stroke="#0f172a" stroke-width="1"/>
+      <rect x="27" y="-12" width="32" height="11" rx="2" fill="#38bdf8" stroke="#fff" stroke-width="1.4"/>
+      <rect x="86" y="28" width="74" height="32" rx="5" fill="#0f172a" fill-opacity="0.88" stroke="#facc15" stroke-width="1.1"/>
+      <text x="123" y="42" fill="#fef08a" font-size="10.5" font-weight="700" text-anchor="middle">单次液压升</text>
+      <text x="123" y="55" fill="#fde68a" font-size="10" font-weight="700" text-anchor="middle">Δz=+3.5cm</text>
+    </g>`;
+
+  const drawTripod = (x, y, lblOffsetX = 0) => `
+    <g transform="translate(${x},${y})">
+      <line x1="34" y1="14" x2="8" y2="76" stroke="#cbd5e1" stroke-width="3"/>
+      <line x1="34" y1="14" x2="34" y2="76" stroke="#94a3b8" stroke-width="2.5"/>
+      <line x1="34" y1="14" x2="60" y2="76" stroke="#cbd5e1" stroke-width="3"/>
+      <rect x="24" y="8" width="20" height="7" rx="1.5" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/>
+      <rect x="29" y="-4" width="10" height="12" fill="#e2e8f0"/>
+      <rect x="19" y="-14" width="32" height="11" rx="2" fill="#38bdf8" stroke="#fff" stroke-width="1.4"/>
+      <rect x="${-66 + lblOffsetX}" y="82" width="200" height="22" rx="5" fill="#0f172a" fill-opacity="0.88" stroke="#38bdf8" stroke-width="1"/>
+      <text x="${34 + lblOffsetX}" y="97" fill="#7dd3fc" font-size="11" font-weight="700" text-anchor="middle">重型三脚架 (地面标点搬站 15~45cm)</text>
+    </g>`;
+
+  let profile = "", plan = "";
+
+  if (s.schematicType === "gezishan") {
+    profile = `
+      <polygon points="0,255 430,255 460,268 570,268 615,212 645,212 695,154 725,154 778,96 812,96 875,54 980,54 980,298 0,298" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+      <polygon points="570,268 615,212 645,212 695,154 725,154 778,96 812,96 875,54 980,54 980,268" fill="#475569" stroke="#cbd5e1" stroke-width="2"/>
+      ${drawSUV(22, 182, "SUV 车尾供电")}
+      <line x1="150" y1="224" x2="225" y2="224" stroke="#4ade80" stroke-width="2.2" marker-start="url(#arrG)" marker-end="url(#arrG)"/>
+      <text x="187" y="214" fill="#4ade80" font-size="11" font-weight="700" text-anchor="middle">车尾直卸 ≤5m</text>
+      ${drawYellowCart(250, 174, true)}
+      <polygon points="309,167 630,210 865,56" fill="url(#beamGrad)"/>
+      <line x1="309" y1="167" x2="635" y2="210" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="309" y1="167" x2="710" y2="152" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="309" y1="167" x2="795" y2="94" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="309" y1="167" x2="865" y2="56" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <rect x="290" y="54" width="248" height="52" rx="8" fill="#082f49" stroke="#38bdf8" stroke-width="1.4"/>
+      <text x="414" y="75" fill="#7dd3fc" font-size="12" font-weight="700" text-anchor="middle">斜距 R = 140~320 m · B_max ≈ 7.8 m</text>
+      <text x="414" y="94" fill="#e0f2fe" font-size="11" text-anchor="middle">高差 ΔZ = 40~80 m · 3档 0/+12/+24° + c1·R</text>
+      <polygon points="710,140 701,154 719,154" fill="#facc15" stroke="#000" stroke-width="1.5"/>
+      <rect x="526" y="132" width="166" height="22" rx="5" fill="#1e1b4b" fill-opacity="0.92" stroke="#facc15" stroke-width="1.1"/>
+      <text x="609" y="147" fill="#fef08a" font-size="11" font-weight="700" text-anchor="middle">▲ CR2 测微滑台 (仅拧6次)</text>
+      <polygon points="795,82 786,96 804,96" fill="#facc15" stroke="#000" stroke-width="1.5"/>
+      <rect x="646" y="72" width="132" height="22" rx="5" fill="#1e1b4b" fill-opacity="0.92" stroke="#facc15" stroke-width="1.1"/>
+      <text x="712" y="87" fill="#fef08a" font-size="11" font-weight="700" text-anchor="middle">▲ CR1 静止参考角反</text>
+      <rect x="774" y="178" width="186" height="66" rx="8" fill="#1e293b" stroke="#22c55e" stroke-width="1.6"/>
+      <text x="867" y="200" fill="#86efac" font-size="12.5" font-weight="700" text-anchor="middle">0% 植被纯灰岩台阶</text>
+      <text x="867" y="218" fill="#cbd5e1" font-size="10.8" text-anchor="middle">中南平盘↔东北崖壁全干燥</text>
+      <text x="867" y="234" fill="#fde68a" font-size="10.8" text-anchor="middle">角反居中心±10° · 离水≥10m</text>`;
+    plan = `
+      <rect x="22" y="340" width="936" height="165" rx="10" fill="#0f172a" stroke="#263449" stroke-width="1.5"/>
+      <text x="38" y="364" fill="#facc15" font-size="13" font-weight="700">俯视现场作业布局（压实碎石平盘 + 2 块胶合板拼接轨道 · 复刻 12-25 单变量双闭环方案）</text>
+      <rect x="44" y="395" width="130" height="82" rx="8" fill="#1e3a8a" stroke="#93c5fd" stroke-width="1.8"/>
+      <text x="109" y="432" fill="#eff6ff" font-size="12" font-weight="700" text-anchor="middle">SUV 停在雷达背面</text>
+      <text x="109" y="450" fill="#bfdbfe" font-size="11" text-anchor="middle">户外电源供电 · 不遮视场</text>
+      <rect x="215" y="390" width="185" height="90" fill="#92400e" stroke="#fde68a" stroke-width="2"/>
+      <rect x="400" y="390" width="185" height="90" fill="#b45309" stroke="#fde68a" stroke-width="2"/>
+      <rect x="235" y="405" width="128" height="60" rx="4" fill="#eab308" stroke="#fff" stroke-width="1.8"/>
+      <text x="299" y="430" fill="#0f172a" font-size="11.5" font-weight="800" text-anchor="middle">模块1–2 锁轮不动</text>
+      <text x="299" y="448" fill="#0f172a" font-size="10.2" font-weight="700" text-anchor="middle">3档建库+6孔闭环+1次升降</text>
+      <rect x="435" y="405" width="128" height="60" rx="4" fill="#eab308" fill-opacity="0.45" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="5,4"/>
+      <line x1="368" y1="435" x2="430" y2="435" stroke="#38bdf8" stroke-width="2.5" marker-start="url(#arrC)" marker-end="url(#arrC)"/>
+      <text x="499" y="430" fill="#f8fafc" font-size="11.5" font-weight="700" text-anchor="middle">模块3 胶合板推车</text>
+      <text x="499" y="448" fill="#bae6fd" font-size="10.2" text-anchor="middle">偏航+2D闭环+重返框SOP</text>
+      <rect x="630" y="390" width="305" height="90" rx="8" fill="#141e33" stroke="#38bdf8" stroke-width="1.4"/>
+      <text x="646" y="413" fill="#7dd3fc" font-size="12" font-weight="700">关键铁律（源自 12-25 实测经验）</text>
+      <text x="646" y="434" fill="#e2e8f0" font-size="11.2">• 沿西岸白路绕湖进场，推车锁刹后静置 1~2 分钟再采</text>
+      <text x="646" y="453" fill="#e2e8f0" font-size="11.2">• 板面划 30×30cm P0 框与 L/R 基准十字，收工量尺</text>
+      <text x="646" y="472" fill="#fde047" font-size="11.2">• 2人协作：B员驻东北岩台对讲机同步拧 6 次 CR2</text>`;
+  } else if (s.schematicType === "wulongquan_main") {
+    profile = `
+      <polygon points="0,240 385,240 415,278 585,278 620,235 660,235 715,172 750,172 805,108 845,108 910,54 980,54 980,298 0,298" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+      <polygon points="402,262 598,262 585,278 415,278" fill="#0e7490" fill-opacity="0.72" stroke="#38bdf8" stroke-width="1.4"/>
+      <text x="500" y="274" fill="#cffafe" font-size="10.5" font-weight="700" text-anchor="middle">平静矿坑湖（前向镜面反射·无近距杂波）</text>
+      ${drawSUV(22, 167, "SUV 南岸矿道")}
+      ${drawYellowCart(225, 160, true)}
+      <polygon points="284,152 645,232 900,56" fill="url(#beamGrad)"/>
+      <line x1="284" y1="152" x2="730" y2="170" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="284" y1="152" x2="825" y2="106" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="284" y1="152" x2="905" y2="56" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <rect x="290" y="54" width="258" height="54" rx="8" fill="#082f49" stroke="#38bdf8" stroke-width="1.4"/>
+      <text x="419" y="75" fill="#7dd3fc" font-size="12" font-weight="700" text-anchor="middle">跨湖斜距 R = 220~450 m</text>
+      <text x="419" y="95" fill="#e0f2fe" font-size="11" text-anchor="middle">长距大气 c1·R + 单库半径 B_max ≈ 13 m</text>
+      <polygon points="732,158 723,172 741,172" fill="#facc15" stroke="#000" stroke-width="1.5"/>
+      <rect x="520" y="148" width="194" height="22" rx="5" fill="#1e1b4b" fill-opacity="0.92" stroke="#facc15" stroke-width="1.1"/>
+      <text x="617" y="163" fill="#fef08a" font-size="10.8" font-weight="700" text-anchor="middle">▲ CR2 (高出水面 ≥10m 防多径)</text>
+      <polygon points="826,94 817,108 835,108" fill="#facc15" stroke="#000" stroke-width="1.5"/>
+      <rect x="680" y="84" width="128" height="22" rx="5" fill="#1e1b4b" fill-opacity="0.92" stroke="#facc15" stroke-width="1.1"/>
+      <text x="744" y="99" fill="#fef08a" font-size="10.8" font-weight="700" text-anchor="middle">▲ CR1 静止大角反</text>
+      <rect x="765" y="185" width="195" height="58" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.6"/>
+      <text x="862" y="208" fill="#6ee7b7" font-size="12.5" font-weight="700" text-anchor="middle">1.2 km 纯白石灰岩断崖</text>
+      <text x="862" y="228" fill="#cbd5e1" font-size="11" text-anchor="middle">0% 植被 · 双侧对称 GDOP 极佳</text>`;
+    plan = `
+      <rect x="22" y="340" width="936" height="165" rx="10" fill="#0f172a" stroke="#263449" stroke-width="1.5"/>
+      <text x="38" y="364" fill="#6ee7b7" font-size="13" font-weight="700">双岸对讲协作模式（南岸小车全套单变量双闭环 + 北岸高台角反同步盲测）</text>
+      <rect x="44" y="388" width="275" height="96" rx="8" fill="#141e33" stroke="#38bdf8" stroke-width="1.4"/>
+      <text x="60" y="411" fill="#7dd3fc" font-size="12" font-weight="700">① 南岸高台架设区（操作员 A）</text>
+      <text x="60" y="432" fill="#e2e8f0" font-size="11.2">• 南岸矿道宽阔平直，铺 2 块 18mm 胶合板卸小车</text>
+      <text x="60" y="451" fill="#e2e8f0" font-size="11.2">• 首站 0°/+12°/+24° 建库一次管全程（B_max≈13m）</text>
+      <text x="60" y="470" fill="#fde047" font-size="11.2">• 同步验证 c1·R 长距大气与 tz 垂向可分离性</text>
+      <rect x="342" y="388" width="285" height="96" rx="8" fill="#141e33" stroke="#facc15" stroke-width="1.4"/>
+      <text x="358" y="411" fill="#fef08a" font-size="12" font-weight="700">② 北岸角反控制区（操作员 B 隔湖对讲）</text>
+      <text x="358" y="432" fill="#e2e8f0" font-size="11.2">• 绕行环湖路抵达北崖干燥矿道上方一/二级岩台</text>
+      <text x="358" y="451" fill="#e2e8f0" font-size="11.2">• 角反务必高出湖面 ≥10 m 杜绝水面镜面多径</text>
+      <text x="358" y="470" fill="#86efac" font-size="11.2">• 对讲机口令同步拧 6 次螺旋测微器（跨 λ/2+反退）</text>
+      <rect x="650" y="388" width="285" height="96" rx="8" fill="#2a1215" stroke="#f87171" stroke-width="1.4"/>
+      <text x="666" y="411" fill="#fca5a5" font-size="12" font-weight="700">③ 准入核验与双站联踩策略</text>
+      <text x="666" y="432" fill="#fecaca" font-size="11.2">• 与 ①A 鸽子山仅距 1.5 km，一趟踩点同时看完</text>
+      <text x="666" y="451" fill="#fecaca" font-size="11.2">• 随车带武大测绘学院盖章测试函应对矿区门岗</text>
+      <text x="666" y="470" fill="#fecaca" font-size="11.2">• 哪一侧入场无阻碍、风速小即优先展开全套实验</text>`;
+  } else if (s.schematicType === "lingshan") {
+    profile = `
+      <polygon points="0,248 165,248 295,254 375,254 415,278 555,278 595,242 630,210 660,210 705,162 735,162 782,118 840,112 965,86 965,298 0,298" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+      <polygon points="595,242 630,210 660,210 705,162 735,162 782,118 805,118 805,242" fill="#78716c" stroke="#facc15" stroke-width="2" stroke-dasharray="5,4"/>
+      <ellipse cx="836" cy="96" rx="24" ry="15" fill="#15803d" stroke="#4ade80" stroke-width="1.2"/>
+      <ellipse cx="882" cy="88" rx="28" ry="17" fill="#166534" stroke="#4ade80" stroke-width="1.2"/>
+      <ellipse cx="928" cy="80" rx="26" ry="17" fill="#15803d" stroke="#4ade80" stroke-width="1.2"/>
+      <rect x="790" y="44" width="174" height="40" rx="6" fill="#450a0a" stroke="#f87171" stroke-width="1.4"/>
+      <text x="877" y="61" fill="#fca5a5" font-size="11" font-weight="700" text-anchor="middle">× 崖顶森林 (R > 270m)</text>
+      <text x="877" y="76" fill="#fecaca" font-size="10.2" text-anchor="middle">workMask 截断 + D_A 滤除</text>
+      <polygon points="402,264 568,264 555,278 415,278" fill="#0e7490" fill-opacity="0.72" stroke="#38bdf8" stroke-width="1.2"/>
+      ${drawSUV(18, 174, "Y081 公路停靠")}
+      <line x1="145" y1="228" x2="290" y2="228" stroke="#f87171" stroke-width="2.4" stroke-dasharray="5,4" marker-end="url(#arrY)"/>
+      <text x="218" y="218" fill="#fca5a5" font-size="11" font-weight="700" text-anchor="middle">泥土小道 150m 轻装搬运</text>
+      <text x="218" y="242" fill="#fecaca" font-size="10.2" text-anchor="middle">× 不带 50kg 黄色小车</text>
+      ${drawTripod(306, 178, -28)}
+      <polygon points="349,170 620,210 780,118" fill="url(#beamGrad)"/>
+      <line x1="349" y1="170" x2="645" y2="208" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="349" y1="170" x2="720" y2="160" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="349" y1="170" x2="782" y2="118" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <rect x="298" y="54" width="236" height="52" rx="8" fill="#082f49" stroke="#facc15" stroke-width="1.4"/>
+      <text x="416" y="75" fill="#fef08a" font-size="12" font-weight="700" text-anchor="middle">有效裸岩带 R = 160~265 m</text>
+      <text x="416" y="94" fill="#e0f2fe" font-size="11" text-anchor="middle">高差 40~65 m · Y081 乡道免审批</text>
+      <polygon points="720,148 711,162 729,162" fill="#facc15" stroke="#000" stroke-width="1.5"/>
+      <rect x="526" y="138" width="182" height="22" rx="5" fill="#1e1b4b" fill-opacity="0.92" stroke="#facc15" stroke-width="1.1"/>
+      <text x="617" y="153" fill="#fef08a" font-size="10.8" font-weight="700" text-anchor="middle">▲ CR1/CR2 高台 (≥8m防多径)</text>`;
+    plan = `
+      <rect x="22" y="340" width="936" height="165" rx="10" fill="#0f172a" stroke="#263449" stroke-width="1.5"/>
+      <text x="38" y="364" fill="#38bdf8" font-size="13" font-weight="700">轻装重型三脚架闭环与跨天复测方案（零门禁保底 · 同步验证 D_A 抗植被掩膜能力）</text>
+      <rect x="44" y="388" width="430" height="96" rx="8" fill="#141e33" stroke="#38bdf8" stroke-width="1.4"/>
+      <text x="60" y="411" fill="#7dd3fc" font-size="12" font-weight="700">① 三脚架地面标桩搬站 + 中轴纯升降</text>
+      <text x="60" y="432" fill="#e2e8f0" font-size="11.2">• 南岸干地喷漆 4 个站位标记（0 / 15 / 30 / 45 cm + 偏航闭环）</text>
+      <text x="60" y="451" fill="#e2e8f0" font-size="11.2">• 中轴单次抬升 ΔZ=+4.0 cm 实测高差解耦，气泡调平 ≤1.0°</text>
+      <text x="60" y="470" fill="#fde047" font-size="11.2">• 撤架离开后重返 P0 框随机架设，验证“无强制对中”单跳直解</text>
+      <rect x="498" y="388" width="436" height="96" rx="8" fill="#141e33" stroke="#facc15" stroke-width="1.4"/>
+      <text x="514" y="411" fill="#fef08a" font-size="12" font-weight="700">② 算法抗植被与长距大气处理要点</text>
+      <text x="514" y="432" fill="#e2e8f0" font-size="11.2">• MATLAB workMask 严格截断 R > 270 m 的崖顶乔木带</text>
+      <text x="514" y="451" fill="#e2e8f0" font-size="11.2">• 开启 Stage 1 多帧幅度离差 D_A ≤ 0.18 自动剔除零星灌木</text>
+      <text x="514" y="470" fill="#86efac" font-size="11.2">• 西侧有陆上旱道绕水直通北崖岩台布放 CR1/CR2</text>`;
+  } else if (s.schematicType === "xiajiasi") {
+    profile = `
+      <polygon points="0,252 435,252 465,252 540,210 660,152 840,122 980,122 980,298 0,298" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+      <polygon points="465,252 540,210 660,152 840,122 840,136 665,165 548,220 480,258" fill="#94a3b8" stroke="#f8fafc" stroke-width="2"/>
+      <rect x="465" y="246" width="515" height="18" fill="#0e7490" fill-opacity="0.55"/>
+      <line x1="465" y1="246" x2="980" y2="246" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="6,4"/>
+      <text x="865" y="261" fill="#bae6fd" font-size="11" font-weight="700" text-anchor="middle">12月—3月冬季枯水位（砌石护坡大面积出露）</text>
+      ${drawSUV(22, 178, "SUV 柏油路直停")}
+      <line x1="150" y1="224" x2="215" y2="224" stroke="#4ade80" stroke-width="2.2" marker-start="url(#arrG)" marker-end="url(#arrG)"/>
+      <text x="182" y="214" fill="#86efac" font-size="11" font-weight="700" text-anchor="middle">0m 尾门直卸</text>
+      ${drawYellowCart(242, 171, false)}
+      <polygon points="301,164 550,208 830,125" fill="url(#beamGrad)"/>
+      <line x1="301" y1="164" x2="565" y2="196" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="301" y1="164" x2="675" y2="148" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="301" y1="164" x2="825" y2="124" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <polygon points="620,160 611,174 629,174" fill="#facc15" stroke="#000" stroke-width="1.5"/>
+      <rect x="556" y="122" width="114" height="22" rx="5" fill="#1e1b4b" fill-opacity="0.92" stroke="#facc15" stroke-width="1.1"/>
+      <text x="613" y="137" fill="#fef08a" font-size="11" font-weight="700" text-anchor="middle">▲ CR2 测微角反</text>
+      <polygon points="750,125 741,139 759,139" fill="#facc15" stroke="#000" stroke-width="1.5"/>
+      <rect x="698" y="88" width="114" height="22" rx="5" fill="#1e1b4b" fill-opacity="0.92" stroke="#facc15" stroke-width="1.1"/>
+      <text x="755" y="103" fill="#fef08a" font-size="11" font-weight="700" text-anchor="middle">▲ CR1 静止参考</text>
+      <rect x="260" y="54" width="290" height="54" rx="8" fill="#082f49" stroke="#f59e0b" stroke-width="1.5"/>
+      <text x="405" y="75" fill="#fde047" font-size="12" font-weight="700" text-anchor="middle">斜视纯干砌块石/混凝土迎水坡 (0% 草皮)</text>
+      <text x="405" y="95" fill="#e0f2fe" font-size="11.2" text-anchor="middle">斜距 80~260 m · 出露高差 10~15 m · -6/0/+12°</text>`;
+    plan = `
+      <rect x="22" y="340" width="936" height="165" rx="10" fill="#0f172a" stroke="#263449" stroke-width="1.5"/>
+      <text x="38" y="364" fill="#fbbf24" font-size="13" font-weight="700">俯视拐角布设：光滑柏油路 0m 丝滑直推 + 复刻 12-25 全套双闭环（严避下游草坡）</text>
+      <polygon points="48,478 245,478 465,382 495,392 260,492 48,492" fill="#475569" stroke="#cbd5e1" stroke-width="1.6"/>
+      <polygon points="245,478 465,382 440,372 225,468" fill="#94a3b8" stroke="#f8fafc" stroke-width="1.2"/>
+      <polygon points="260,492 495,392 528,408 295,500" fill="#166534" fill-opacity="0.7" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4,4"/>
+      <circle cx="242" cy="482" r="8" fill="#00f0ff" stroke="#fff" stroke-width="2"/>
+      <text x="242" y="463" fill="#00f0ff" font-size="11" font-weight="800" text-anchor="middle">★ P0 东南拐角柏油</text>
+      <text x="335" y="405" fill="#f8fafc" font-size="11" font-weight="700" transform="rotate(-23 335 405)">迎水纯砌石坡 (√ 扫这里!)</text>
+      <text x="385" y="468" fill="#fca5a5" font-size="11" font-weight="700" transform="rotate(-23 385 468)">× 下游草皮坡 (85%草, 避开!)</text>
+      <rect x="570" y="384" width="368" height="104" rx="8" fill="#141e33" stroke="#22c55e" stroke-width="1.4"/>
+      <text x="586" y="407" fill="#86efac" font-size="12" font-weight="700">全武汉最省力“整台黄色小车”野外首秀场</text>
+      <text x="586" y="428" fill="#e2e8f0" font-size="11.2">• 双车道光滑柏油路免带胶合板，直接粉笔画 P0 框与 L/R 点</text>
+      <text x="586" y="447" fill="#e2e8f0" font-size="11.2">• 完整跑通刚性 6 孔 + 推车双闭环 + 3m 重返 SOP + 锥筒警示</text>
+      <text x="586" y="466" fill="#fde047" font-size="11.2">• 注意：因坡面高差 10~15m，须将坝顶路灯柱/防浪墙一并纳入</text>
+      <text x="586" y="482" fill="#fde047" font-size="11.2">  视场增加垂向仰角多样性，避免 VIF(tz) 共线退化</text>`;
+  } else {
+    profile = `
+      <polygon points="0,148 370,148 410,196 440,196 480,242 515,242 555,280 630,280 670,238 700,238 740,192 770,192 812,146 842,146 890,98 980,98 980,305 0,305" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+      <polygon points="630,280 670,238 700,238 740,192 770,192 812,146 842,146 890,98 980,98 980,280" fill="#475569" stroke="#e2e8f0" stroke-width="2"/>
+      ${drawSUV(18, 74, "公园广场停车")}
+      <line x1="142" y1="128" x2="280" y2="128" stroke="#f87171" stroke-width="2.4" stroke-dasharray="5,4" marker-end="url(#arrY)"/>
+      <text x="212" y="117" fill="#fca5a5" font-size="11" font-weight="700" text-anchor="middle">~200m 林间台阶</text>
+      <text x="212" y="142" fill="#fecaca" font-size="10.2" text-anchor="middle">× 50kg 小车推不上去</text>
+      ${drawTripod(296, 72, -16)}
+      <polygon points="340,66 650,278 895,98" fill="url(#beamGrad)"/>
+      <line x1="340" y1="66" x2="655" y2="276" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="340" y1="66" x2="755" y2="190" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="340" y1="66" x2="890" y2="98" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <rect x="442" y="54" width="272" height="54" rx="8" fill="#1e1b4b" stroke="#c084fc" stroke-width="1.5"/>
+      <text x="578" y="75" fill="#e9d5ff" font-size="12" font-weight="700" text-anchor="middle">下倾三档 0° / -6° / -18° 俯视百米天坑</text>
+      <text x="578" y="95" fill="#cbd5e1" font-size="11" text-anchor="middle">R = 250~650 m · ΔZ >150 m · B_max ≈ 16 m</text>
+      <rect x="755" y="205" width="205" height="62" rx="8" fill="#1e293b" stroke="#c084fc" stroke-width="1.6"/>
+      <text x="857" y="228" fill="#e9d5ff" font-size="12.5" font-weight="700" text-anchor="middle">15+ 级纯硬岩采矿台阶</text>
+      <text x="857" y="248" fill="#cbd5e1" font-size="11" text-anchor="middle">全图连片极高相干 · 无植被争议</text>
+      <text x="857" y="262" fill="#cbd5e1" font-size="11" text-anchor="middle">顶刊实测全场景热力图终极标杆</text>`;
+    plan = `
+      <rect x="22" y="340" width="936" height="165" rx="10" fill="#0f172a" stroke="#263449" stroke-width="1.5"/>
+      <text x="38" y="364" fill="#e9d5ff" font-size="13" font-weight="700">观景台轻装三脚架闭环方案 vs 矿区科研合作进车方案</text>
+      <rect x="44" y="388" width="435" height="96" rx="8" fill="#141e33" stroke="#c084fc" stroke-width="1.4"/>
+      <text x="60" y="411" fill="#e9d5ff" font-size="12" font-weight="700">方案 A：主观景台轻装三脚架（推荐常规操作）</text>
+      <text x="60" y="432" fill="#e2e8f0" font-size="11.2">• 2 人扛重型三脚架 + 雷达 + 户外电源步行 200 m 至观景台</text>
+      <text x="60" y="451" fill="#e2e8f0" font-size="11.2">• 硬化地面粉笔标点做 0→15→30→45→20→0 闭环 + 中轴升 +5cm</text>
+      <text x="60" y="470" fill="#fde047" font-size="11.2">• 观景台东西两翼安全台面布放 CR1/CR2 留出盲测检核</text>
+      <rect x="502" y="388" width="432" height="96" rx="8" fill="#141e33" stroke="#38bdf8" stroke-width="1.4"/>
+      <text x="518" y="411" fill="#7dd3fc" font-size="12" font-weight="700">方案 B：矿方科研合作进西侧矿道（可用黄色小车）</text>
+      <text x="518" y="432" fill="#e2e8f0" font-size="11.2">• 西侧坑缘（30.220°N, 114.902°E）有宽阔硬化矿道直抵崖边</text>
+      <text x="518" y="451" fill="#e2e8f0" font-size="11.2">• 若拿到矿方车辆通行许可，可直接载黄色升降小车开展全维实验</text>
+      <text x="518" y="470" fill="#86efac" font-size="11.2">• 强推荐同步验证 300~650 m 线性大气 c1·R 与超大高差解耦</text>`;
+  }
+
+  return `<svg viewBox="0 0 980 520" xmlns="http://www.w3.org/2000/svg">
+    ${commonDefs}
+    <rect x="0" y="0" width="980" height="520" fill="#09101f" rx="8"/>
+    <text x="24" y="28" fill="#f8fafc" font-size="15.5" font-weight="800">${s.code} ${s.name} — 专属实验布设剖面与俯视图</text>
+    <text x="956" y="28" fill="#fde047" font-size="12.5" font-weight="700" text-anchor="end">🚗 武大出发 ${s.driveKm} km · 约 ${s.driveMin} min</text>
+    ${profile}
+    ${plan}
+  </svg>`;
+};
