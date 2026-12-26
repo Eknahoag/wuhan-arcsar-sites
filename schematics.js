@@ -304,13 +304,13 @@ window.buildSiteSvg = function(s) {
     plan = `
       <rect x="22" y="340" width="936" height="165" rx="10" fill="#0f172a" stroke="#263449" stroke-width="1.5"/>
       <text x="38" y="363" fill="#93c5fd" font-size="13" font-weight="700">新洲道观河主坝西拐角：旅游大道柏油 0m 直推 + 扫南侧「青山秀水」纯砌石坡</text>
-      <polygon points="48,430 230,430 515,455 515,468 228,444 48,444" fill="#475569" stroke="#cbd5e1" stroke-width="1.5"/>
-      <polygon points="230,444 515,468 515,492 225,468" fill="#cbd5e1" stroke="#f8fafc" stroke-width="1.2"/>
-      <polygon points="230,430 515,455 515,402 230,382" fill="#166534" fill-opacity="0.65" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4,4"/>
-      <circle cx="222" cy="437" r="8" fill="#00f0ff" stroke="#fff" stroke-width="2"/>
-      <text x="128" y="422" fill="#00f0ff" font-size="11" font-weight="800" text-anchor="middle">★ P0 旅游大道西拐角</text>
-      <text x="372" y="482" fill="#0f172a" font-size="11" font-weight="800" text-anchor="middle">迎水纯砌石/混凝土坡 (√ 扫这里! 0%草)</text>
-      <text x="372" y="418" fill="#fca5a5" font-size="11" font-weight="700" text-anchor="middle">× 北侧下游草坡 (网格内是草, 避开!)</text>
+      <polygon points="48,424 230,424 515,448 515,460 228,438 48,438" fill="#475569" stroke="#cbd5e1" stroke-width="1.5"/>
+      <polygon points="230,438 515,460 515,484 225,462" fill="#cbd5e1" stroke="#f8fafc" stroke-width="1.2"/>
+      <polygon points="230,424 515,448 515,396 230,378" fill="#166534" fill-opacity="0.65" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4,4"/>
+      <circle cx="222" cy="431" r="8" fill="#00f0ff" stroke="#fff" stroke-width="2"/>
+      <text x="128" y="416" fill="#00f0ff" font-size="11" font-weight="800" text-anchor="middle">★ P0 旅游大道西拐角</text>
+      <text x="372" y="476" fill="#0f172a" font-size="11" font-weight="800" text-anchor="middle">迎水纯砌石/混凝土坡 (√ 扫这里! 0%草)</text>
+      <text x="372" y="412" fill="#fca5a5" font-size="11" font-weight="700" text-anchor="middle">× 北侧下游草坡 (网格内是草, 避开!)</text>
       <rect x="556" y="384" width="382" height="104" rx="8" fill="#141e33" stroke="#3b82f6" stroke-width="1.4"/>
       <text x="572" y="407" fill="#93c5fd" font-size="12" font-weight="700">武汉市内兼顾“极易直达”与“大面积裸面”的优选</text>
       <text x="572" y="428" fill="#e2e8f0" font-size="11.2">• 全程旅游柏油大道无门岗、小轿车直抵，免胶合板</text>
