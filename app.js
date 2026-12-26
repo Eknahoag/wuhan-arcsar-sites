@@ -874,9 +874,9 @@
         <td><b>${escHtml(c.no)}</b></td>
         <td style="text-align:left;padding-left:10px;"><b>${escHtml(c.code)}</b></td>
         <td>${escHtml(c.pt)}</td>
-        <td><input class="cell-inp" data-cf="dxR" value="${escHtml(c.dxR)}" ${c.isOrigin ? "readonly" : ""} placeholder="cm" /></td>
-        <td><input class="cell-inp" data-cf="dyR" value="${escHtml(c.dyR)}" ${c.isOrigin ? "readonly" : ""} placeholder="cm" /></td>
-        <td><input class="cell-inp" data-cf="dyL" value="${escHtml(c.dyL)}" ${c.isOrigin ? "readonly" : ""} placeholder="cm" /></td>
+        <td><input class="cell-inp" style="min-width:54px;max-width:74px;" data-cf="dxR" value="${escHtml(c.dxR)}" ${c.isOrigin ? "readonly" : ""} placeholder="cm" /></td>
+        <td><input class="cell-inp" style="min-width:54px;max-width:74px;" data-cf="dyR" value="${escHtml(c.dyR)}" ${c.isOrigin ? "readonly" : ""} placeholder="cm" /></td>
+        <td><input class="cell-inp" style="min-width:54px;max-width:74px;" data-cf="dyL" value="${escHtml(c.dyL)}" ${c.isOrigin ? "readonly" : ""} placeholder="cm" /></td>
         <td style="font-weight:800;color:#38bdf8;" id="ck-b-${idx}">${c.B || "—"}</td>
         <td style="font-weight:800;color:#7dd3fc;" id="ck-s-${idx}">${c.stepB || "—"}</td>
         <td style="font-weight:800;color:#fde047;" id="ck-y-${idx}">${c.yaw ? c.yaw + "°" : "—"}</td>
@@ -907,6 +907,7 @@
             <button class="btn-mini" id="btn-timer-reset" style="padding:3px 6px;">↺</button>
           </div>
 
+          <button class="btn-solid ghost" id="btn-wide-table" title="收起/展开左侧边栏获得最大表格宽度">↔ 全宽填表</button>
           <button class="btn-solid green" id="btn-exp-xlsx">📊 导出 Excel (.xlsx)</button>
           <button class="btn-solid" id="btn-exp-csv">📄 导出 MATLAB CSV</button>
           <button class="btn-solid ghost" id="btn-exp-json">💾 备份 JSON</button>
@@ -952,7 +953,7 @@
         <div class="grid-2">
           <div class="spec-box">
             <h4>▲ CR1 大角反（全天静止 · 0.00 mm 虚警基准）</h4>
-            <div class="form-grid" style="grid-template-columns:repeat(4,1fr);margin-top:8px;">
+            <div class="cr-grid">
               <div class="field"><label>斜距 R (m)</label><input data-mf="cr1R" value="${escHtml(m.cr1R)}" /></div>
               <div class="field"><label>高差 ΔH (m)</label><input data-mf="cr1DH" value="${escHtml(m.cr1DH)}" /></div>
               <div class="field"><label>激光仰角 (°)</label><input data-mf="cr1Elev" value="${escHtml(m.cr1Elev)}" /></div>
@@ -961,7 +962,7 @@
           </div>
           <div class="spec-box">
             <h4>▲ CR2 小角反（精密测微滑台 · 导轨对准雷达视线）</h4>
-            <div class="form-grid" style="grid-template-columns:repeat(4,1fr);margin-top:8px;">
+            <div class="cr-grid">
               <div class="field"><label>斜距 R (m)</label><input data-mf="cr2R" value="${escHtml(m.cr2R)}" /></div>
               <div class="field"><label>高差 ΔH (m)</label><input data-mf="cr2DH" value="${escHtml(m.cr2DH)}" /></div>
               <div class="field"><label>激光仰角 (°)</label><input data-mf="cr2Elev" value="${escHtml(m.cr2Elev)}" /></div>
@@ -1009,19 +1010,19 @@
           <span class="card-sub">依据基准宽 L0-R0 = ${escHtml(m.baseWidth)} cm 自动计算 ψ = arcsin((ΔY_R - ΔY_L) / L)</span>
         </div>
         <div class="table-scroll">
-          <table class="log-tbl" style="min-width:860px;">
+          <table class="log-tbl" style="min-width:740px;">
             <thead>
               <tr>
                 <th>步号</th>
                 <th>状态代号</th>
-                <th>地面标记点号</th>
-                <th>【填】侧移 ΔX_R (cm)</th>
-                <th>【填】右角前移 ΔY_R (cm)</th>
-                <th>【填】左角前移 ΔY_L (cm)</th>
-                <th>自动算：总基线 B (cm)</th>
-                <th>自动算：相对上站单跳 (cm)</th>
-                <th>自动算：偏航真值 ψ (°)</th>
-                <th>三级软件门控区</th>
+                <th>地面标记</th>
+                <th>侧移 ΔX_R</th>
+                <th>右前 ΔY_R</th>
+                <th>左前 ΔY_L</th>
+                <th>基线 B(cm)</th>
+                <th>单跳(cm)</th>
+                <th>偏航 ψ(°)</th>
+                <th>三级门控</th>
               </tr>
             </thead>
             <tbody id="chalk-tbody">${chalkHtml}</tbody>
@@ -1130,6 +1131,9 @@
     // Timer wiring
     document.getElementById("btn-timer-toggle").addEventListener("click", toggleTimer);
     document.getElementById("btn-timer-reset").addEventListener("click", resetTimer);
+    document.getElementById("btn-wide-table").addEventListener("click", () => {
+      document.getElementById("btn-toggle-sidebar").click();
+    });
 
     // Sync P0 from map
     document.getElementById("btn-sync-p0").addEventListener("click", () => {
@@ -1341,8 +1345,12 @@
     bindSwitcherBar(root);
 
     const chkState = getChecklistState(s.id);
-    root.querySelectorAll("[data-eq-id]").forEach(chk => {
-      chk.addEventListener("change", () => {
+    root.querySelectorAll(".equip-item").forEach(rowEl => {
+      const chk = rowEl.querySelector("[data-eq-id]");
+      if (!chk) return;
+      rowEl.addEventListener("click", ev => {
+        if (ev.target.closest("[data-del-custom]")) return;
+        if (ev.target !== chk) chk.checked = !chk.checked;
         chkState[chk.dataset.eqId] = chk.checked;
         saveStore();
         renderChecklistView();

@@ -216,14 +216,14 @@ window.buildSiteSvg = function(s) {
       <text x="405" y="95" fill="#e0f2fe" font-size="11.2" text-anchor="middle">斜距 80~260 m · 出露高差 10~15 m · -6/0/+12°</text>`;
     plan = `
       <rect x="22" y="340" width="936" height="165" rx="10" fill="#0f172a" stroke="#263449" stroke-width="1.5"/>
-      <text x="38" y="364" fill="#fbbf24" font-size="13" font-weight="700">俯视拐角布设：光滑柏油路 0m 丝滑直推 + 复刻 12-25 全套双闭环（严避下游草坡）</text>
-      <polygon points="48,478 245,478 465,382 495,392 260,492 48,492" fill="#475569" stroke="#cbd5e1" stroke-width="1.6"/>
-      <polygon points="245,478 465,382 440,372 225,468" fill="#94a3b8" stroke="#f8fafc" stroke-width="1.2"/>
-      <polygon points="260,492 495,392 528,408 295,500" fill="#166534" fill-opacity="0.7" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4,4"/>
-      <circle cx="242" cy="482" r="8" fill="#00f0ff" stroke="#fff" stroke-width="2"/>
-      <text x="242" y="463" fill="#00f0ff" font-size="11" font-weight="800" text-anchor="middle">★ P0 东南拐角柏油</text>
-      <text x="335" y="405" fill="#f8fafc" font-size="11" font-weight="700" transform="rotate(-23 335 405)">迎水纯砌石坡 (√ 扫这里!)</text>
-      <text x="385" y="468" fill="#fca5a5" font-size="11" font-weight="700" transform="rotate(-23 385 468)">× 下游草皮坡 (85%草, 避开!)</text>
+      <text x="38" y="362" fill="#fbbf24" font-size="12.5" font-weight="700">俯视拐角布设：光滑柏油 0m 直推 + 12-25 全套双闭环（严避下游草坡）</text>
+      <polygon points="48,480 245,480 465,392 495,402 260,494 48,494" fill="#475569" stroke="#cbd5e1" stroke-width="1.6"/>
+      <polygon points="245,480 465,392 440,382 225,470" fill="#94a3b8" stroke="#f8fafc" stroke-width="1.2"/>
+      <polygon points="260,494 495,402 526,416 295,501" fill="#166534" fill-opacity="0.7" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4,4"/>
+      <circle cx="242" cy="484" r="8" fill="#00f0ff" stroke="#fff" stroke-width="2"/>
+      <text x="242" y="465" fill="#00f0ff" font-size="11" font-weight="800" text-anchor="middle">★ P0 东南拐角柏油</text>
+      <text x="328" y="422" fill="#f8fafc" font-size="11" font-weight="700" transform="rotate(-21 328 422)">迎水纯砌石坡 (√ 扫这里!)</text>
+      <text x="380" y="476" fill="#fca5a5" font-size="11" font-weight="700" transform="rotate(-21 380 476)">× 下游草皮坡 (85%草, 避开!)</text>
       <rect x="570" y="384" width="368" height="104" rx="8" fill="#141e33" stroke="#22c55e" stroke-width="1.4"/>
       <text x="586" y="407" fill="#86efac" font-size="12" font-weight="700">全武汉最省力“整台黄色小车”野外首秀场</text>
       <text x="586" y="428" fill="#e2e8f0" font-size="11.2">• 双车道光滑柏油路免带胶合板，直接粉笔画 P0 框与 L/R 点</text>
