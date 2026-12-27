@@ -48,7 +48,9 @@
     return 2*R*Math.asin(Math.sqrt(s));
   }
   function amapNavUrl(s) {
-    return `https://uri.amap.com/navigation?from=${ORIGIN.gcj[1]},${ORIGIN.gcj[0]},${encodeURIComponent(ORIGIN.name)}&to=${s.parking[1]},${s.parking[0]},${encodeURIComponent(s.shortName+"停车位")}&mode=car&policy=1&src=arcsar_wuhan&coordinate=gaode&callnative=1`;
+    const dst = s.navTarget || s.parking;
+    const lbl = s.navTargetLabel || (s.shortName + "停车位");
+    return `https://uri.amap.com/navigation?from=${ORIGIN.gcj[1]},${ORIGIN.gcj[0]},${encodeURIComponent(ORIGIN.name)}&to=${dst[1]},${dst[0]},${encodeURIComponent(lbl)}&mode=car&policy=1&src=arcsar_wuhan&coordinate=gaode&callnative=1`;
   }
   function escHtml(v) {
     return String(v == null ? "" : v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -429,7 +431,25 @@
     if (map.getZoom() < 14) return;
     const s = activeSite;
 
-    if (s.carAccessPath) L.polyline(s.carAccessPath, { color: "#4ade80", weight: 3.5, opacity: 0.92 }).addTo(grpDeploy);
+    if (s.carAccessPath) {
+      if (s.unpavedAccess) {
+        L.polyline(s.carAccessPath, { color: "#020617", weight: 7, opacity: 0.72 }).addTo(grpDeploy);
+        L.polyline(s.carAccessPath, { color: "#f97316", weight: 4, dashArray: "8,7", opacity: 0.96 })
+          .bindPopup(`<b>${s.unpavedLabel || "未铺装矿车便道"}</b><br/>橙色虚线为非柏油进场段（175 m 林荫修复便道 + 215 m 土黄色发卡矿车坡道），建议 SUV 晴天空车先行踩点，切勿冒充公路盲闯！`).addTo(grpDeploy);
+      } else {
+        L.polyline(s.carAccessPath, { color: "#4ade80", weight: 3.5, opacity: 0.92 }).addTo(grpDeploy);
+      }
+    }
+    if (s.gateCheck) {
+      L.marker(s.gateCheck, {
+        icon: L.divIcon({
+          className: "",
+          html: `<div class="map-tag" style="border-color:#f97316;color:#fed7aa;background:rgba(67,20,7,0.92);">⚠️ 西口岗亭/土坡入口</div>`,
+          iconSize: [134, 22], iconAnchor: [67, 24]
+        }),
+        zIndexOffset: 680
+      }).bindPopup(`<b>⚠️ 进坑门禁与土坡核验点</b><br/>${s.gateCheckLabel}<br/>高德: <code>${s.gateCheck[1].toFixed(5)},${s.gateCheck[0].toFixed(5)}</code>`).addTo(grpDeploy);
+    }
     L.marker(s.parking, {
       icon: L.divIcon({
         className: "",

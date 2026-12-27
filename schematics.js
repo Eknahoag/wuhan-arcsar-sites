@@ -461,12 +461,12 @@ window.buildSiteSvg = function(s) {
       <text x="870" y="240" fill="#fca5a5" font-size="10.8" text-anchor="middle">门锁即放弃，绝不翻山手搬</text>`;
     plan = `
       <rect x="22" y="340" width="936" height="165" rx="10" fill="#0f172a" stroke="#263449" stroke-width="1.5"/>
-      <text x="38" y="363" fill="#6ee7b7" font-size="13" font-weight="700">Z18 实景与 3D 核查后修正动线：走西侧宽矿车便道直进南缘平场（绝不从东侧翻山坎！）</text>
+      <text x="38" y="363" fill="#6ee7b7" font-size="13" font-weight="700">Z18 (0.5 m/px) 实路核查：Y045 → 绕池塘北侧水泥村道 → 右转 175 m 林荫便道 + 215 m 发卡矿车土坡</text>
       <rect x="44" y="386" width="435" height="98" rx="8" fill="#141e33" stroke="#f59e0b" stroke-width="1.4"/>
-      <text x="60" y="409" fill="#fde68a" font-size="12" font-weight="700">① 严苛准入前置核查（不画饼、不折腾）</text>
-      <text x="60" y="430" fill="#e2e8f0" font-size="11.2">• Z18 可见西侧（114.1902）有宽矿车土路直通南缘坑底平场</text>
-      <text x="60" y="449" fill="#e2e8f0" font-size="11.2">• 南缘平场停着工程箱体说明车辆能入，但须先空车探西口铁门</text>
-      <text x="60" y="468" fill="#fca5a5" font-size="11.2">• ★铁律：车能直接开到南缘平场才做；若锁门则直接切黄陂水库</text>
+      <text x="60" y="409" fill="#fde68a" font-size="12" font-weight="700">① 严苛准入前置核查（不走果林、不走堵死南路！）</text>
+      <text x="60" y="430" fill="#e2e8f0" font-size="11.2">• 铺装止于池塘北弯 (114.18920, 30.28496)；后接 390 m 修复道+土坡</text>
+      <text x="60" y="449" fill="#e2e8f0" font-size="11.2">• 西口 (114.19077) 见疑似岗亭/白车，平场见 4–5 辆工程车停放</text>
+      <text x="60" y="468" fill="#fca5a5" font-size="11.2">• ★铁律：晴天 SUV 先空车探门禁；受阻/泥泞即改去黄陂柏油水库</text>
       <rect x="500" y="386" width="438" height="98" rx="8" fill="#141e33" stroke="#10b981" stroke-width="1.4"/>
       <text x="516" y="409" fill="#6ee7b7" font-size="12" font-weight="700">② 进场后的纯硬岩高相干布设</text>
       <text x="516" y="430" fill="#e2e8f0" font-size="11.2">• 车尾 ≤10 m 铺 2 块 18mm 胶合板卸黄色小车（或重型三脚架）</text>
