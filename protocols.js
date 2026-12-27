@@ -302,7 +302,7 @@ window.ARCSAR_PROTOCOLS = (function() {
         { phase: "收工量尺与极速装车", min: "10 min", desc: "量柏油粉笔点 L1~L7/R1~R7 → 小车推回后备箱收工" }
       ],
       defaultMeta: {
-        siteName: "黄陂 · 夏家寺水库(木兰湖)东南拐角 (③)",
+        siteName: "黄陂 · 夏家寺水库(木兰湖)东南拐角 (水2)",
         supportMode: "黄色升降小车 · 光滑柏油路 0m 直推（免胶合板！）",
         H0: "72.7", holePitch: "10.16", baseWidth: "80.0",
         cr2L0: "2.00", cr2Dir: "push",
@@ -378,7 +378,7 @@ window.ARCSAR_PROTOCOLS = (function() {
         { phase: "收工量尺与导出归档", min: "12 min", desc: "量美纹胶带标记 L1~L7/R1~R7 → 撕除胶带无痕撤场 + 导出 Excel/CSV" }
       ],
       defaultMeta: {
-        siteName: "赤壁 · 陆水水库主坝（三峡试验混凝土重力坝） (水1)",
+        siteName: "赤壁 · 陆水水库主坝（三峡试验混凝土重力坝） (水5)",
         supportMode: "黄色升降小车 · 景区硬化路面直推（免胶合板！）",
         H0: "72.7", holePitch: "10.16", baseWidth: "80.0",
         cr2L0: "2.00", cr2Dir: "push",
@@ -416,7 +416,7 @@ window.ARCSAR_PROTOCOLS = (function() {
         { phase: "收工量尺与快速装车", min: "10 min", desc: "量测粉笔点 L1~L7/R1~R7 → 导出 Excel/CSV → 极速撤场" }
       ],
       defaultMeta: {
-        siteName: "新洲 · 道观河水库主坝（旅游大道西拐角） (水2)",
+        siteName: "新洲 · 道观河水库主坝（旅游大道西拐角） (水4)",
         supportMode: "黄色升降小车 · 旅游柏油大道 0m 直推（免胶合板！）",
         H0: "72.7", holePitch: "10.16", baseWidth: "80.0",
         cr2L0: "2.00", cr2Dir: "push",
@@ -454,7 +454,7 @@ window.ARCSAR_PROTOCOLS = (function() {
         { phase: "收工量尺与无痕撤场", min: "10 min", desc: "量测 L1~L7/R1~R7 → 导出 Excel/CSV → 饮用水源地零残留撤离" }
       ],
       defaultMeta: {
-        siteName: "黄陂 · 院基寺水库主坝（环湖路混凝土面板） (水3)",
+        siteName: "黄陂 · 院基寺水库主坝（环湖路混凝土面板） (水1)",
         supportMode: "黄色升降小车 · 环湖柏油路 0m 直推（免胶合板！）",
         H0: "72.7", holePitch: "10.16", baseWidth: "80.0",
         cr2L0: "2.00", cr2Dir: "push",
@@ -492,7 +492,7 @@ window.ARCSAR_PROTOCOLS = (function() {
         { phase: "收工量尺与轻松返校", min: "10 min", desc: "量测 L1~L7/R1~R7 → 导出 Excel/CSV → 53 min 轻松回武大" }
       ],
       defaultMeta: {
-        siteName: "黄陂 · 三姑井水库主坝（西堤 90° L弯） (水5)",
+        siteName: "黄陂 · 三姑井水库主坝（西堤 90° L弯） (水3)",
         supportMode: "黄色升降小车 · 西堤光滑柏油 0m 直推（免胶合板！）",
         H0: "72.7", holePitch: "10.16", baseWidth: "80.0",
         cr2L0: "2.00", cr2Dir: "push",

@@ -613,9 +613,9 @@
     const listEl = document.getElementById("site-list");
     listEl.innerHTML = "";
     const filtered = SITES.filter(s => {
+      if (sidebarFilter === "1h") return !!s.within1h;
       if (sidebarFilter === "dam") return s.category === "dam";
       if (sidebarFilter === "slope") return s.category === "slope";
-      if (sidebarFilter === "cart") return !!s.cartDirect;
       return true;
     });
     filtered.forEach(s => {
