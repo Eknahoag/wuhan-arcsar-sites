@@ -613,7 +613,7 @@
     const listEl = document.getElementById("site-list");
     listEl.innerHTML = "";
     const filtered = SITES.filter(s => {
-      if (sidebarFilter === "1h") return !!s.within1h;
+      if (sidebarFilter === "40km") return !!s.within40;
       if (sidebarFilter === "dam") return s.category === "dam";
       if (sidebarFilter === "slope") return s.category === "slope";
       return true;

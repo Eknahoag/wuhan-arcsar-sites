@@ -392,6 +392,86 @@ window.buildSiteSvg = function(s) {
       <text x="542" y="428" fill="#e2e8f0" font-size="11.2">• 距武大仅 53 min，堤顶人少车少、光滑柏油免垫胶合板</text>
       <text x="542" y="447" fill="#e2e8f0" font-size="11.2">• L 型直角视野极佳，极易锁定左右对称刚性锚点（低 GDOP）</text>
       <text x="542" y="466" fill="#fde047" font-size="11.2">• 诚实定位：高差偏矮（8~12m），测高差大戏首选水1/水2/坡1</text>`;
+  } else if (s.schematicType === "lingshan_park") {
+    profile = `
+      <polygon points="0,250 400,250 432,276 588,276 625,228 650,228 692,155 724,155 772,96 845,92 965,78 965,298 0,298" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+      <polygon points="625,228 650,228 692,155 724,155 772,96 802,96 802,228" fill="#7c2d12" fill-opacity="0.72" stroke="#facc15" stroke-width="2" stroke-dasharray="5,4"/>
+      <ellipse cx="836" cy="78" rx="26" ry="15" fill="#15803d" stroke="#4ade80" stroke-width="1.2"/>
+      <ellipse cx="886" cy="72" rx="28" ry="16" fill="#166534" stroke="#4ade80" stroke-width="1.2"/>
+      <ellipse cx="934" cy="68" rx="24" ry="15" fill="#15803d" stroke="#4ade80" stroke-width="1.2"/>
+      <rect x="786" y="42" width="178" height="38" rx="6" fill="#450a0a" stroke="#f87171" stroke-width="1.4"/>
+      <text x="875" y="58" fill="#fca5a5" font-size="10.8" font-weight="700" text-anchor="middle">× 崖顶乔木 (R > 255 m)</text>
+      <text x="875" y="73" fill="#fecaca" font-size="10" text-anchor="middle">workMask 截断 + D_A 滤除</text>
+      <polygon points="418,260 602,260 588,276 432,276" fill="#0e7490" fill-opacity="0.78" stroke="#38bdf8" stroke-width="1.3"/>
+      <text x="510" y="272" fill="#cffafe" font-size="10.2" font-weight="700" text-anchor="middle">翡翠矿坑湖（无近距杂波）</text>
+      ${drawSUV(20, 176, "景区北岸P位")}
+      <line x1="146" y1="222" x2="215" y2="222" stroke="#4ade80" stroke-width="2.2" marker-start="url(#arrG)" marker-end="url(#arrG)"/>
+      <text x="180" y="212" fill="#86efac" font-size="10.8" font-weight="700" text-anchor="middle">硬化路直推</text>
+      ${drawYellowCart(242, 169, false)}
+      <polygon points="301,162 630,224 772,96" fill="url(#beamGrad)"/>
+      <line x1="301" y1="162" x2="645" y2="220" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="301" y1="162" x2="708" y2="152" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="301" y1="162" x2="772" y2="96" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <rect x="268" y="48" width="262" height="54" rx="8" fill="#082f49" stroke="#22c55e" stroke-width="1.6"/>
+      <text x="399" y="69" fill="#86efac" font-size="12" font-weight="700" text-anchor="middle">35.2 km 景区硬化路直达 · 40~60 m 垂直陡崖</text>
+      <text x="399" y="89" fill="#e0f2fe" font-size="11" text-anchor="middle">斜距 R = 140~255 m · 0°/+12°/+24° 自标定</text>
+      <polygon points="708,142 699,156 717,156" fill="#facc15" stroke="#000" stroke-width="1.5"/>
+      <rect x="524" y="132" width="168" height="22" rx="5" fill="#1e1b4b" fill-opacity="0.92" stroke="#facc15" stroke-width="1.1"/>
+      <text x="608" y="147" fill="#fef08a" font-size="10.8" font-weight="700" text-anchor="middle">▲ CR1/CR2 崖脚高台 (≥8m)</text>`;
+    plan = `
+      <rect x="22" y="340" width="936" height="165" rx="10" fill="#0f172a" stroke="#263449" stroke-width="1.5"/>
+      <text x="38" y="363" fill="#86efac" font-size="13" font-weight="700">40 km 内最省心方案：公开景区硬化路 + 垂直裸岩峭壁（工作日避人流 + 顺路看西侧野坑）</text>
+      <rect x="44" y="386" width="435" height="98" rx="8" fill="#141e33" stroke="#22c55e" stroke-width="1.4"/>
+      <text x="60" y="409" fill="#86efac" font-size="12" font-weight="700">① 北岸硬化观景台：小车 / 三脚架双模式</text>
+      <text x="60" y="430" fill="#e2e8f0" font-size="11.2">• 武大出发仅 35.2 km / 38 min，全程柏油路直达免越野</text>
+      <text x="60" y="449" fill="#e2e8f0" font-size="11.2">• 观景路平整硬化，可与园区沟通推黄色小车（无痕美纹胶带）</text>
+      <text x="60" y="468" fill="#fde047" font-size="11.2">• 若不便推小车，切三脚架模式同样 100% 跑通全流程</text>
+      <rect x="500" y="386" width="438" height="98" rx="8" fill="#141e33" stroke="#38bdf8" stroke-width="1.4"/>
+      <text x="516" y="409" fill="#7dd3fc" font-size="12" font-weight="700">② 避坑要点：工作日前往 + 一趟双踩</text>
+      <text x="516" y="430" fill="#e2e8f0" font-size="11.2">• 周末露营游客多易挡波束，务必选周一~周五上午前往</text>
+      <text x="516" y="449" fill="#e2e8f0" font-size="11.2">• workMask 框选 R = 135~255 m 垂直峭壁，滤除崖顶树林</text>
+      <text x="516" y="468" fill="#86efac" font-size="11.2">• 西侧仅 700 m 即为「近4 灵山西侧野坑」，可一趟备选切换</text>`;
+  } else if (s.schematicType === "tudishan") {
+    profile = `
+      <polygon points="0,192 380,192 428,246 475,274 565,274 612,226 644,226 694,174 726,174 778,122 812,122 872,72 980,72 980,298 0,298" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+      <polygon points="565,274 612,226 644,226 694,174 726,174 778,122 812,122 872,72 980,72 980,274" fill="#cbd5e1" fill-opacity="0.32" stroke="#f8fafc" stroke-width="2"/>
+      <polygon points="462,262 578,262 565,274 475,274" fill="#0e7490" fill-opacity="0.72" stroke="#38bdf8" stroke-width="1.2"/>
+      <text x="520" y="272" fill="#cffafe" font-size="9.8" font-weight="700" text-anchor="middle">坑底小水潭</text>
+      ${drawSUV(18, 118, "东缘村道直停")}
+      <line x1="145" y1="164" x2="215" y2="164" stroke="#4ade80" stroke-width="2.2" marker-start="url(#arrG)" marker-end="url(#arrG)"/>
+      <text x="180" y="154" fill="#86efac" font-size="10.8" font-weight="700" text-anchor="middle">路肩直达 ≤25m</text>
+      ${drawYellowCart(242, 111, true)}
+      <polygon points="301,104 615,224 872,72" fill="url(#beamGrad)"/>
+      <line x1="301" y1="104" x2="628" y2="222" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="301" y1="104" x2="710" y2="172" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="301" y1="104" x2="795" y2="120" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="301" y1="104" x2="872" y2="72" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <rect x="405" y="48" width="278" height="52" rx="8" fill="#082f49" stroke="#10b981" stroke-width="1.6"/>
+      <text x="544" y="69" fill="#6ee7b7" font-size="12" font-weight="700" text-anchor="middle">180° 环形 5~6 级纯白灰岩碗坑 (0% 植被!)</text>
+      <text x="544" y="89" fill="#e0f2fe" font-size="11" text-anchor="middle">青郑高速 ~37 min · R=110~310m · -6/0/+12°</text>
+      <polygon points="710,160 701,174 719,174" fill="#facc15" stroke="#000" stroke-width="1.5"/>
+      <rect x="526" y="150" width="166" height="22" rx="5" fill="#1e1b4b" fill-opacity="0.92" stroke="#facc15" stroke-width="1.1"/>
+      <text x="609" y="165" fill="#fef08a" font-size="10.8" font-weight="700" text-anchor="middle">▲ CR2 测微滑台 (干岩台)</text>
+      <polygon points="795,108 786,122 804,122" fill="#facc15" stroke="#000" stroke-width="1.5"/>
+      <rect x="650" y="98" width="128" height="22" rx="5" fill="#1e1b4b" fill-opacity="0.92" stroke="#facc15" stroke-width="1.1"/>
+      <text x="714" y="113" fill="#fef08a" font-size="10.8" font-weight="700" text-anchor="middle">▲ CR1 静止参考</text>
+      <rect x="780" y="184" width="180" height="62" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.6"/>
+      <text x="870" y="206" fill="#6ee7b7" font-size="12" font-weight="700" text-anchor="middle">绝佳双侧对称 GDOP</text>
+      <text x="870" y="225" fill="#cbd5e1" font-size="10.8" text-anchor="middle">180° 弧形纯白灰岩环抱</text>
+      <text x="870" y="240" fill="#fde68a" font-size="10.8" text-anchor="middle">左右锚点天然 50:50 均衡</text>`;
+    plan = `
+      <rect x="22" y="340" width="936" height="165" rx="10" fill="#0f172a" stroke="#263449" stroke-width="1.5"/>
+      <text x="38" y="363" fill="#6ee7b7" font-size="13" font-weight="700">新发现 40 km 级纯裸岩宝藏碗坑：青郑高速 37 min 直达东缘白线村道（距 P0 ≤25 m）</text>
+      <rect x="44" y="386" width="435" height="98" rx="8" fill="#141e33" stroke="#10b981" stroke-width="1.4"/>
+      <text x="60" y="409" fill="#6ee7b7" font-size="12" font-weight="700">① 东缘村道路肩 → 胶合板小车或轻装三脚架</text>
+      <text x="60" y="430" fill="#e2e8f0" font-size="11.2">• 白线村道直接贴着采坑东缘经过，车停路肩下车 25 m 即抵 P0</text>
+      <text x="60" y="449" fill="#e2e8f0" font-size="11.2">• 带 2 块 18mm 胶合板即可部署整台黄色小车跑全套双闭环</text>
+      <text x="60" y="468" fill="#fde047" font-size="11.2">• 首趟踩点建议轻车先探路肩宽窄与有无临时栏杆</text>
+      <rect x="500" y="386" width="438" height="98" rx="8" fill="#141e33" stroke="#38bdf8" stroke-width="1.4"/>
+      <text x="516" y="409" fill="#7dd3fc" font-size="12" font-weight="700">② 为什么环形碗坑特别利于 Arc-SAR 重定位？</text>
+      <text x="516" y="430" fill="#e2e8f0" font-size="11.2">• 90° 有效扇区左右两翼全为对称弧形纯白灰岩台阶，横向 GDOP 最优</text>
+      <text x="516" y="449" fill="#e2e8f0" font-size="11.2">• 5~6 级垂直高差达 40~65 m，-6/0/+12° 一次标定即得精准 3D 库</text>
+      <text x="516" y="468" fill="#86efac" font-size="11.2">• 沿北侧干岩坡步行直上中层台阶放 CR1/CR2，完全避开坑底小潭</text>`;
   } else {
     profile = `
       <polygon points="0,148 370,148 410,196 440,196 480,242 515,242 555,280 630,280 670,238 700,238 740,192 770,192 812,146 842,146 890,98 980,98 980,305 0,305" fill="#334155" stroke="#94a3b8" stroke-width="2"/>

@@ -506,6 +506,82 @@ window.ARCSAR_PROTOCOLS = (function() {
         crWalkNote: "操作员 B 绕西 L 角步行约 350m 至主坝迎水干砌石坡（离水 ≥3m）安放 CR1/CR2"
       }),
       chalkRows: CART_CHALK_ROWS
+    },
+
+    lingshan_park: {
+      siteId: "lingshan_park",
+      mode: "cart",
+      usePlywood: false,
+      modeBadge: "40km内首选 · 公开景区硬化路（黄色小车/三脚架皆可）",
+      missionTitle: "江夏灵山景区主矿坑（35.2 km）「铺装环湖硬化路 + 40~60 m 垂直裸岩陡崖」主力实测",
+      scientificRole: "在距武大仅 35.2 km / 38 分钟车程内，彻底摆脱荒野泥路与采石场铁门困扰：依托灵山公开文旅景区北岸硬化环湖路，跨平静翡翠矿湖正扫 40~60 m 高陡纯裸岩瀑布崖壁，兼验证 workMask 截断 + D_A ≤ 0.18 滤除崖顶树林的实战能力。",
+      pitchAngles: ["0°", "+12°", "+24°"],
+      pitchReason: "北岸硬化环湖观景路仰视南侧 40~60 m 垂直赭红/灰岩矿坑峭壁，0°/+12°/+24° 三档覆盖整面陡崖。",
+      bMaxFormula: "R0 ≈ 205 m ⇒ B_max = (0.65~0.80) × 205 × 0.0471 ≈ 6.3 ~ 7.7 m（全天首站建库 1 次终身免重标！）",
+      apsPolicy: "开启线性大气 c1·R（斜距 140~255 m），但务必在 workMask 中硬截断 R > 255 m 的崖顶树林防污染大气斜率。",
+      workMaskSpec: "rngMask: [135, 255] m；框选南侧垂直纯裸岩崖壁（江夏灵山矿山瀑布），剔除崖顶乔木与东侧花境草坡。",
+      crewA: "操作员 A（北岸硬化环湖观景台端）：工作日前往，与园区安保出示测试函友好沟通后，用美纹胶带无痕划 P0 框执行全套 19 步流程。",
+      crewB: "操作员 B（矿湖南岸干岩台端）：沿东侧游道步行绕湖至崖脚高出水面 ≥8 m 的安全干岩台安放 CR1/CR2，对讲机同步拧 6 次 CR2。",
+      timeBudget: [
+        { phase: "38 min 柏油直达 + 沟通就位", min: "25 min", desc: "停北岸景区停车场 → 硬化路推黄色小车就位（美纹胶带无痕标记）" },
+        { phase: "模块 1 · 首站 3 档建库", min: "16 min", desc: "0° / +12° / +24° / 0° 归零锁死（13 帧）" },
+        { phase: "模块 2 · 刚性 6 孔闭环", min: "26 min", desc: "X2 → X2(+3.5cm 唯一升降) → X4 → X5 → X3 → X1 → X0 死锁（21 帧）" },
+        { phase: "模块 3 · 硬化路推车闭环", min: "26 min", desc: "原地偏航 + 2D 闭环 + 3m 重返框 SOP + 告警压测（20~23 帧）" },
+        { phase: "无痕撤场与导出归档", min: "12 min", desc: "量美纹胶带点位 → 撕除胶带无痕撤场 + 导出 Excel/CSV" }
+      ],
+      defaultMeta: {
+        siteName: "江夏 · 灵山生态旅游区主矿坑 (近1)",
+        supportMode: "黄色升降小车 · 景区硬化路直推（免胶合板！亦可换三脚架）",
+        H0: "72.7", holePitch: "10.16", baseWidth: "80.0",
+        cr2L0: "2.00", cr2Dir: "push",
+        cr1R: "235", cr1DH: "38", cr1Elev: "9.3",
+        cr2R: "198", cr2DH: "22", cr2Elev: "6.4",
+        p0Box: "北岸硬化台美纹胶带标 30×30cm P0 框（景区环保无痕）"
+      },
+      steps: makeCartSteps({
+        pitchList: ["0°", "+12°", "+24°"],
+        usePlywood: false,
+        crWalkNote: "操作员 B 沿东岸游道绕至南岸陡崖下高出水面 ≥8m 干燥安全岩台安放 CR1/CR2"
+      }),
+      chalkRows: CART_CHALK_ROWS
+    },
+
+    tudishan_bowl: {
+      siteId: "tudishan_bowl",
+      mode: "cart",
+      usePlywood: true,
+      modeBadge: "新发现 40km 级 0% 植被纯白环形碗坑 · 高速 37 min",
+      missionTitle: "江夏土地山纯裸岩环形大采场（~41 km / 37 min）「180° 对称 5~6 级纯白灰岩」实测",
+      scientificRole: "高德 Z18 新挖出的 40 km 级顶级纯裸岩几何场：青郑高速极速直达东缘白线村道（距坑边仅 25 m），180° 环抱的 5~6 级纯白石灰岩台阶寸草不生（0% 植被），左右天然 50:50 对称覆盖，可同时检验最优横向 GDOP 与 40~65 m 立体高差三维解耦！",
+      pitchAngles: ["-6°", "0°", "+12°"],
+      pitchReason: "P0 位于采场东缘中位干平盘，对侧 5~6 级弧形纯白灰岩台阶上下双向延伸，采用 -6°/0°/+12° 三档全覆盖。",
+      bMaxFormula: "R0 ≈ 185 m ⇒ B_max = (0.65~0.80) × 185 × 0.0471 ≈ 5.7 ~ 7.0 m（全天首站建库 1 次免重标！）",
+      apsPolicy: "开启线性大气 c1·R（斜距 110~310 m）；5~6 级环形台阶高差丰富使 tz 与 c1·R 高度可分。",
+      workMaskSpec: "rngMask: [105, 315] m；框选北/西北/西侧 180° 纯白灰岩台阶，屏蔽中心坑底极小积水潭。",
+      crewA: "操作员 A（东缘村道干平盘端）：路肩停车搬 25 m 铺 2 块 18mm 胶合板部署黄色小车，主导 19 步采集与 90s 静置计时。",
+      crewB: "操作员 B（北侧纯白灰岩台阶端）：沿北侧干燥岩坡步行上中层台阶（离坑底小潭 ≥8 m）安放 CR1/CR2，对讲同步拧 6 次 CR2。",
+      timeBudget: [
+        { phase: "青郑高速 37 min 直达 + 铺板", min: "25 min", desc: "东缘村道停车 → 搬 25 m 铺 2 块 18mm 胶合板找平 + 放 CR1/CR2" },
+        { phase: "模块 1 · 首站 3 档建库", min: "16 min", desc: "-6° / 0° / +12° / 0° 归零锁死（13 帧）" },
+        { phase: "模块 2 · 刚性 6 孔闭环", min: "26 min", desc: "X2 → X2(+3.5cm 唯一升降) → X4 → X5 → X3 → X1 → X0 死锁（21 帧）" },
+        { phase: "模块 3 · 板面推车双闭环", min: "26 min", desc: "原地偏航 + 2D 闭环 + 3m 重返框 SOP + 告警压测（20~23 帧）" },
+        { phase: "收工量尺与导出撤场", min: "12 min", desc: "90s 统一量胶合板标记 L1~L7/R1~R7 → 导出 Excel/CSV" }
+      ],
+      defaultMeta: {
+        siteName: "江夏 · 土地山纯裸岩环形大采场 (近2)",
+        supportMode: "黄色升降小车 + 2×18mm 胶合板（东缘村道距 P0 ≤25m）",
+        H0: "72.7", holePitch: "10.16", baseWidth: "80.0",
+        cr2L0: "2.00", cr2Dir: "push",
+        cr1R: "190", cr1DH: "18", cr1Elev: "5.4",
+        cr2R: "115", cr2DH: "-4", cr2Elev: "-2.0",
+        p0Box: "胶合板面粉笔画 30×30cm P0 框 + L0,R0"
+      },
+      steps: makeCartSteps({
+        pitchList: ["-6°", "0°", "+12°"],
+        usePlywood: true,
+        crWalkNote: "操作员 B 沿北侧干坡将 CR1/CR2 置于高出坑底小水潭 ≥8m 的纯白灰岩台阶上"
+      }),
+      chalkRows: CART_CHALK_ROWS
     }
   };
 
@@ -620,8 +696,8 @@ window.ARCSAR_PROTOCOLS = (function() {
   ];
 
   function siteReqMode(siteId) {
-    if (siteId === "wulongquan_gezishan" || siteId === "wulongquan_main") return "cart_ply";
-    if (siteId === "lushui_dam") return "cart_park";
+    if (siteId === "wulongquan_gezishan" || siteId === "wulongquan_main" || siteId === "tudishan_bowl") return "cart_ply";
+    if (siteId === "lushui_dam" || siteId === "lingshan_park") return "cart_park";
     if (siteId === "xiajiasi_dam" || siteId === "daoguanhe_dam" || siteId === "yuanjisi_dam" || siteId === "sangujing_dam") return "cart_asph";
     if (siteId === "lingshan_west") return "tripod_wild";
     return "tripod_park";
