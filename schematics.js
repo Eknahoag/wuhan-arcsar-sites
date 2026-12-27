@@ -433,45 +433,45 @@ window.buildSiteSvg = function(s) {
       <text x="516" y="468" fill="#86efac" font-size="11.2">• 西侧仅 700 m 即为「近4 灵山西侧野坑」，可一趟备选切换</text>`;
   } else if (s.schematicType === "tudishan") {
     profile = `
-      <polygon points="0,192 380,192 428,246 475,274 565,274 612,226 644,226 694,174 726,174 778,122 812,122 872,72 980,72 980,298 0,298" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
-      <polygon points="565,274 612,226 644,226 694,174 726,174 778,122 812,122 872,72 980,72 980,274" fill="#cbd5e1" fill-opacity="0.32" stroke="#f8fafc" stroke-width="2"/>
-      <polygon points="462,262 578,262 565,274 475,274" fill="#0e7490" fill-opacity="0.72" stroke="#38bdf8" stroke-width="1.2"/>
-      <text x="520" y="272" fill="#cffafe" font-size="9.8" font-weight="700" text-anchor="middle">坑底小水潭</text>
-      ${drawSUV(18, 118, "东缘村道直停")}
-      <line x1="145" y1="164" x2="215" y2="164" stroke="#4ade80" stroke-width="2.2" marker-start="url(#arrG)" marker-end="url(#arrG)"/>
-      <text x="180" y="154" fill="#86efac" font-size="10.8" font-weight="700" text-anchor="middle">路肩直达 ≤25m</text>
-      ${drawYellowCart(242, 111, true)}
-      <polygon points="301,104 615,224 872,72" fill="url(#beamGrad)"/>
-      <line x1="301" y1="104" x2="628" y2="222" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
-      <line x1="301" y1="104" x2="710" y2="172" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
-      <line x1="301" y1="104" x2="795" y2="120" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
-      <line x1="301" y1="104" x2="872" y2="72" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
-      <rect x="405" y="48" width="278" height="52" rx="8" fill="#082f49" stroke="#10b981" stroke-width="1.6"/>
-      <text x="544" y="69" fill="#6ee7b7" font-size="12" font-weight="700" text-anchor="middle">180° 环形 5~6 级纯白灰岩碗坑 (0% 植被!)</text>
-      <text x="544" y="89" fill="#e0f2fe" font-size="11" text-anchor="middle">青郑高速 ~37 min · R=110~310m · -6/0/+12°</text>
-      <polygon points="710,160 701,174 719,174" fill="#facc15" stroke="#000" stroke-width="1.5"/>
-      <rect x="526" y="150" width="166" height="22" rx="5" fill="#1e1b4b" fill-opacity="0.92" stroke="#facc15" stroke-width="1.1"/>
-      <text x="609" y="165" fill="#fef08a" font-size="10.8" font-weight="700" text-anchor="middle">▲ CR2 测微滑台 (干岩台)</text>
-      <polygon points="795,108 786,122 804,122" fill="#facc15" stroke="#000" stroke-width="1.5"/>
-      <rect x="650" y="98" width="128" height="22" rx="5" fill="#1e1b4b" fill-opacity="0.92" stroke="#facc15" stroke-width="1.1"/>
-      <text x="714" y="113" fill="#fef08a" font-size="10.8" font-weight="700" text-anchor="middle">▲ CR1 静止参考</text>
-      <rect x="780" y="184" width="180" height="62" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.6"/>
-      <text x="870" y="206" fill="#6ee7b7" font-size="12" font-weight="700" text-anchor="middle">绝佳双侧对称 GDOP</text>
-      <text x="870" y="225" fill="#cbd5e1" font-size="10.8" text-anchor="middle">180° 弧形纯白灰岩环抱</text>
-      <text x="870" y="240" fill="#fde68a" font-size="10.8" text-anchor="middle">左右锚点天然 50:50 均衡</text>`;
+      <polygon points="0,248 390,248 425,274 565,274 608,224 642,224 692,170 726,170 778,118 812,118 872,70 980,70 980,298 0,298" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+      <polygon points="565,274 608,224 642,224 692,170 726,170 778,118 812,118 872,70 980,70 980,274" fill="#cbd5e1" fill-opacity="0.34" stroke="#f8fafc" stroke-width="2"/>
+      <polygon points="415,260 578,260 565,274 425,274" fill="#0e7490" fill-opacity="0.72" stroke="#38bdf8" stroke-width="1.2"/>
+      <text x="496" y="271" fill="#cffafe" font-size="10" font-weight="700" text-anchor="middle">坑底小水潭</text>
+      ${drawSUV(18, 174, "SUV进南缘平场")}
+      <line x1="145" y1="220" x2="215" y2="220" stroke="#4ade80" stroke-width="2.2" marker-start="url(#arrG)" marker-end="url(#arrG)"/>
+      <text x="180" y="210" fill="#86efac" font-size="10.8" font-weight="700" text-anchor="middle">车尾直卸 ≤10m</text>
+      ${drawYellowCart(242, 167, true)}
+      <polygon points="301,160 612,222 872,70" fill="url(#beamGrad)"/>
+      <line x1="301" y1="160" x2="625" y2="220" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="301" y1="160" x2="710" y2="168" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="301" y1="160" x2="795" y2="116" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="301" y1="160" x2="872" y2="70" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <rect x="275" y="48" width="285" height="52" rx="8" fill="#082f49" stroke="#10b981" stroke-width="1.6"/>
+      <text x="417" y="69" fill="#6ee7b7" font-size="12" font-weight="700" text-anchor="middle">南缘坑底平场正北仰扫 5~6 级纯白灰岩 (0%草)</text>
+      <text x="417" y="89" fill="#e0f2fe" font-size="11" text-anchor="middle">斜距 R=120~260m · 高差 35~45m · 0/+12/+24°</text>
+      <polygon points="710,156 701,170 719,170" fill="#facc15" stroke="#000" stroke-width="1.5"/>
+      <rect x="526" y="146" width="166" height="22" rx="5" fill="#1e1b4b" fill-opacity="0.92" stroke="#facc15" stroke-width="1.1"/>
+      <text x="609" y="161" fill="#fef08a" font-size="10.8" font-weight="700" text-anchor="middle">▲ CR2 测微滑台 (干岩台)</text>
+      <polygon points="795,104 786,118 804,118" fill="#facc15" stroke="#000" stroke-width="1.5"/>
+      <rect x="650" y="94" width="128" height="22" rx="5" fill="#1e1b4b" fill-opacity="0.92" stroke="#facc15" stroke-width="1.1"/>
+      <text x="714" y="109" fill="#fef08a" font-size="10.8" font-weight="700" text-anchor="middle">▲ CR1 静止参考</text>
+      <rect x="780" y="184" width="180" height="62" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.6"/>
+      <text x="870" y="206" fill="#fde68a" font-size="12" font-weight="700" text-anchor="middle">先探西口铁门！</text>
+      <text x="870" y="225" fill="#cbd5e1" font-size="10.8" text-anchor="middle">沿西南矿车宽道直接开入</text>
+      <text x="870" y="240" fill="#fca5a5" font-size="10.8" text-anchor="middle">门锁即放弃，绝不翻山手搬</text>`;
     plan = `
       <rect x="22" y="340" width="936" height="165" rx="10" fill="#0f172a" stroke="#263449" stroke-width="1.5"/>
-      <text x="38" y="363" fill="#6ee7b7" font-size="13" font-weight="700">新发现 40 km 级纯裸岩宝藏碗坑：青郑高速 37 min 直达东缘白线村道（距 P0 ≤25 m）</text>
-      <rect x="44" y="386" width="435" height="98" rx="8" fill="#141e33" stroke="#10b981" stroke-width="1.4"/>
-      <text x="60" y="409" fill="#6ee7b7" font-size="12" font-weight="700">① 东缘村道路肩 → 胶合板小车或轻装三脚架</text>
-      <text x="60" y="430" fill="#e2e8f0" font-size="11.2">• 白线村道直接贴着采坑东缘经过，车停路肩下车 25 m 即抵 P0</text>
-      <text x="60" y="449" fill="#e2e8f0" font-size="11.2">• 带 2 块 18mm 胶合板即可部署整台黄色小车跑全套双闭环</text>
-      <text x="60" y="468" fill="#fde047" font-size="11.2">• 首趟踩点建议轻车先探路肩宽窄与有无临时栏杆</text>
-      <rect x="500" y="386" width="438" height="98" rx="8" fill="#141e33" stroke="#38bdf8" stroke-width="1.4"/>
-      <text x="516" y="409" fill="#7dd3fc" font-size="12" font-weight="700">② 为什么环形碗坑特别利于 Arc-SAR 重定位？</text>
-      <text x="516" y="430" fill="#e2e8f0" font-size="11.2">• 90° 有效扇区左右两翼全为对称弧形纯白灰岩台阶，横向 GDOP 最优</text>
-      <text x="516" y="449" fill="#e2e8f0" font-size="11.2">• 5~6 级垂直高差达 40~65 m，-6/0/+12° 一次标定即得精准 3D 库</text>
-      <text x="516" y="468" fill="#86efac" font-size="11.2">• 沿北侧干岩坡步行直上中层台阶放 CR1/CR2，完全避开坑底小潭</text>`;
+      <text x="38" y="363" fill="#6ee7b7" font-size="13" font-weight="700">Z18 实景与 3D 核查后修正动线：走西侧宽矿车便道直进南缘平场（绝不从东侧翻山坎！）</text>
+      <rect x="44" y="386" width="435" height="98" rx="8" fill="#141e33" stroke="#f59e0b" stroke-width="1.4"/>
+      <text x="60" y="409" fill="#fde68a" font-size="12" font-weight="700">① 严苛准入前置核查（不画饼、不折腾）</text>
+      <text x="60" y="430" fill="#e2e8f0" font-size="11.2">• Z18 可见西侧（114.1902）有宽矿车土路直通南缘坑底平场</text>
+      <text x="60" y="449" fill="#e2e8f0" font-size="11.2">• 南缘平场停着工程箱体说明车辆能入，但须先空车探西口铁门</text>
+      <text x="60" y="468" fill="#fca5a5" font-size="11.2">• ★铁律：车能直接开到南缘平场才做；若锁门则直接切黄陂水库</text>
+      <rect x="500" y="386" width="438" height="98" rx="8" fill="#141e33" stroke="#10b981" stroke-width="1.4"/>
+      <text x="516" y="409" fill="#6ee7b7" font-size="12" font-weight="700">② 进场后的纯硬岩高相干布设</text>
+      <text x="516" y="430" fill="#e2e8f0" font-size="11.2">• 车尾 ≤10 m 铺 2 块 18mm 胶合板卸黄色小车（或重型三脚架）</text>
+      <text x="516" y="449" fill="#e2e8f0" font-size="11.2">• 正北（Az≈4°）跨小潭仰扫 5~6 级 0% 植被纯白灰岩多级台阶</text>
+      <text x="516" y="468" fill="#86efac" font-size="11.2">• 沿西侧矿道缓坡步行至北崖干燥一级岩台布放 CR1/CR2</text>`;
   } else {
     profile = `
       <polygon points="0,148 370,148 410,196 440,196 480,242 515,242 555,280 630,280 670,238 700,238 740,192 770,192 812,146 842,146 890,98 980,98 980,305 0,305" fill="#334155" stroke="#94a3b8" stroke-width="2"/>

@@ -614,8 +614,8 @@
     listEl.innerHTML = "";
     const filtered = SITES.filter(s => {
       if (sidebarFilter === "40km") return !!s.within40;
+      if (sidebarFilter === "1h") return !!s.within1h;
       if (sidebarFilter === "dam") return s.category === "dam";
-      if (sidebarFilter === "slope") return s.category === "slope";
       return true;
     });
     filtered.forEach(s => {
