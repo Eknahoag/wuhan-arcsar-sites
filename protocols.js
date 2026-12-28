@@ -582,6 +582,82 @@ window.ARCSAR_PROTOCOLS = (function() {
         crWalkNote: "操作员 B 沿西侧宽矿道缓坡步行至北侧高出水面 ≥8m 的纯白灰岩一级台安放 CR1/CR2"
       }),
       chalkRows: CART_CHALK_ROWS
+    },
+
+    hongqi_dam: {
+      siteId: "hongqi_dam",
+      mode: "cart",
+      usePlywood: false,
+      modeBadge: "30km 市区首选水库 · 西岸平推 155m 直扫 205m 混凝土大坝",
+      missionTitle: "江夏红旗水库（现凤栖湖公园 · 30.1 km / 33 min）「U 型西岸硬化半岛近正交扫 205 m 纯混凝土迎水坝 + 进水塔」",
+      scientificRole: "全武汉 30 km 市区圈内综合条件最强的水库大坝（车程比黄陂三姑井缩短一半！）：205 m 长纯灰白混凝土/砌石迎水坝面（0% 植被）+ 突出水面的高耸混凝土进水启闭塔，Terrarium 3D DEM 实测结构高差 ~15 m（含启闭塔达 18–20 m）。利用西岸 U 型硬化半岛形成 45°~65° 近正交无遮挡视角，完美复刻 12-25 全套双闭环与长距线性大气测试。",
+      pitchAngles: ["-6°", "0°", "+12°"],
+      pitchReason: "P0 位于西岸硬化绿道中段平/微俯视 205 m 混凝土迎水坝坡、防浪墙与高耸进水启闭塔，-6°/0°/+12° 三档完整覆盖水面至塔顶立面。",
+      bMaxFormula: "R0 ≈ 130 m ⇒ B_max = (0.65~0.80) × 130 × 0.0471 ≈ 4.0 ~ 4.9 m（全天首站建库 1 次免重标！）",
+      apsPolicy: "开启线性大气 c1·R（跨水斜距 75~225 m）；务必把东侧高耸混凝土进水塔与坝顶护栏纳入视场，显著降低 VIF(tz)！",
+      workMaskSpec: "rngMask: [70, 235] m；框选北侧 205 m 纯混凝土迎水坝面与进水塔（0% 草皮），严禁站在南广场（南坡脚有一排密树遮挡下部坝面）。",
+      crewA: "操作员 A（西岸硬化绿道端）：汽车停郑店中学东侧柏油街（与坝顶同高，免爬坡！），沿平整公园绿道微下坡平推黄色小车 155 m 至 P0，用美纹胶带无痕划框主导 19 步采集。",
+      crewB: "操作员 B（主坝迎水坡与进水塔端）：沿主坝顶步行 120~200 m 至混凝土迎水坡干台与进水塔旁安放 CR1/CR2，对讲机同步拧 6 次 CR2 并协助礼让零星散步市民。",
+      timeBudget: [
+        { phase: "33 min 抵郑店中学旁 + 平推 155m", min: "22 min", desc: "核查西口限宽桩 ≥60cm → 沿平缓公园绿道推黄色小车至西岸 P0（免胶合板！）" },
+        { phase: "模块 1 · 首站 3 档建库", min: "16 min", desc: "-6° / 0° / +12° / 0° 归零锁死（13 帧，拍刻度与侧影照）" },
+        { phase: "模块 2 · 刚性 6 孔闭环", min: "26 min", desc: "X2 → X2(+3.5cm 唯一升降) → X4 → X5 → X3 → X1 → X0 死锁（21 帧）" },
+        { phase: "模块 3 · 绿道平滑推车闭环", min: "26 min", desc: "原地 10° 偏航 + 2D 闭环 + 3m 重返框 SOP + 超临界告警（20~23 帧）" },
+        { phase: "无痕撤场与导出归档", min: "12 min", desc: "量美纹胶带标记 L1~L7/R1~R7 → 撕除胶带无痕返车 + 导出 Excel/CSV" }
+      ],
+      defaultMeta: {
+        siteName: "江夏 · 红旗水库主坝（凤栖湖公园） (市1)",
+        supportMode: "黄色升降小车 · 西岸平整公园硬化绿道平推 155m（免胶合板！）",
+        H0: "72.7", holePitch: "10.16", baseWidth: "80.0",
+        cr2L0: "2.00", cr2Dir: "push",
+        cr1R: "177", cr1DH: "5.5", cr1Elev: "1.8",
+        cr2R: "108", cr2DH: "2.5", cr2Elev: "1.3",
+        p0Box: "西岸硬化绿道美纹胶带标 30×30cm P0 框（公园无痕作业）"
+      },
+      steps: makeCartSteps({
+        pitchList: ["-6°", "0°", "+12°"],
+        usePlywood: false,
+        crWalkNote: "操作员 B 沿主坝顶将 CR1 置于东侧进水塔引桥稳固混凝土台、CR2 置于坝中迎水干燥石台（离水 ≥3m）"
+      }),
+      chalkRows: CART_CHALK_ROWS
+    },
+
+    jiufeng_dam: {
+      siteId: "jiufeng_dam",
+      mode: "cart",
+      usePlywood: false,
+      modeBadge: "20km 全城最近 · 工作日清晨 25 分钟光谷极速联调场",
+      missionTitle: "光谷九峰水库主坝（20.4 km / 28 min）「东岸柏油堤顶路跨水 150 m 直扫六孔纯混凝土溢流闸坝」",
+      scientificRole: "全武汉离武汉大学最近的纯混凝土溢流闸坝（光谷核心腹地仅 20.4 km / 不到半小时！），专门用于「工作日清晨极速户外联调」：验证大容量逆变电源续航、150 m 跨水多径抑制与黄色小车全套 19 步野外流程；上午出门中午即可回实验室跑完 MATLAB 验收！",
+      pitchAngles: ["-6°", "0°", "+12°"],
+      pitchReason: "东岸堤顶路临水湾平视西南侧 ~95 m 宽、6 孔纯混凝土溢流闸坝与桥墩，采用 -6°/0°/+12° 三档标定（注意坝高仅 8~10 m，宜兼采启闭机房与护栏）。",
+      bMaxFormula: "R0 ≈ 142 m ⇒ B_max = (0.65~0.80) × 142 × 0.0471 ≈ 4.3 ~ 5.3 m（全天免重标！）",
+      apsPolicy: "开启 c1·R 检验短距跨水湿气梯度；因坝高仅 8~10 m（高差有限），主要考核水平双闭环、偏航与野外工作流，大高差三维解耦主实验请赴凤栖湖/道观河/陆水。",
+      workMaskSpec: "rngMask: [105, 195] m；严格框选中间 ~95 m 六孔纯混凝土溢流闸坝、桥墩与启闭塔，剔除西南岸书画路背后树林与偶发过路车辆。",
+      crewA: "操作员 A（东岸堤顶路柏油端）：务必工作日清晨（7:30–10:30）前往，放反光锥筒后 0~15 m 卸黄色小车（若堤顶路设卡则停书画路南口平推 ~110 m），无痕美纹胶带标点。",
+      crewB: "操作员 B（混凝土溢流闸坝端）：步行 ~150 m 至混凝土闸墩侧翼干燥安全台面安放 CR1/CR2，对讲机同步拧 6 次 CR2 并留意过路行人/车辆。",
+      timeBudget: [
+        { phase: "28 min 抵光谷堤顶路 + 锥筒布防", min: "18 min", desc: "工作日清晨到场核查临停 → 0~15m 卸小车（若设卡则南口平推 ~110m）" },
+        { phase: "模块 1 · 首站 3 档建库", min: "16 min", desc: "-6° / 0° / +12° / 0° 归零锁死（13 帧）" },
+        { phase: "模块 2 · 刚性 6 孔闭环", min: "26 min", desc: "X2 → X2(+3.5cm 唯一升降) → X4 → X5 → X3 → X1 → X0 死锁（21 帧）" },
+        { phase: "模块 3 · 柏油推车双闭环", min: "24 min", desc: "原地偏航 + 2D 闭环 + 3m 重返框 SOP + 告警压测（20~23 帧）" },
+        { phase: "收工量尺 + 中午回武大", min: "10 min", desc: "量美纹胶带 L1~L7/R1~R7 → 无痕撤场 28 min 返校处理数据" }
+      ],
+      defaultMeta: {
+        siteName: "光谷 · 九峰水库主坝（兰亭公园旁） (市2)",
+        supportMode: "黄色升降小车 · 东岸柏油堤顶路 0~15m 卸车（免胶合板！）",
+        H0: "72.7", holePitch: "10.16", baseWidth: "80.0",
+        cr2L0: "2.00", cr2Dir: "push",
+        cr1R: "122", cr1DH: "3.0", cr1Elev: "1.4",
+        cr2R: "162", cr2DH: "2.5", cr2Elev: "0.9",
+        p0Box: "堤顶路临水湾美纹胶带标 30×30cm P0 框 + 反光锥筒"
+      },
+      steps: makeCartSteps({
+        pitchList: ["-6°", "0°", "+12°"],
+        usePlywood: false,
+        crWalkNote: "操作员 B 步行 ~150m 至六孔混凝土溢流闸坝东西两端安全干台安放 CR1/CR2（远离水面并避让行人）"
+      }),
+      chalkRows: CART_CHALK_ROWS
     }
   };
 
@@ -697,7 +773,7 @@ window.ARCSAR_PROTOCOLS = (function() {
 
   function siteReqMode(siteId) {
     if (siteId === "wulongquan_gezishan" || siteId === "wulongquan_main" || siteId === "tudishan_bowl") return "cart_ply";
-    if (siteId === "lushui_dam" || siteId === "lingshan_park") return "cart_park";
+    if (siteId === "lushui_dam" || siteId === "lingshan_park" || siteId === "hongqi_dam" || siteId === "jiufeng_dam") return "cart_park";
     if (siteId === "xiajiasi_dam" || siteId === "daoguanhe_dam" || siteId === "yuanjisi_dam" || siteId === "sangujing_dam") return "cart_asph";
     if (siteId === "lingshan_west") return "tripod_wild";
     return "tripod_park";

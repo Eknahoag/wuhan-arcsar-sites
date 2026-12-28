@@ -440,15 +440,21 @@
         L.polyline(s.carAccessPath, { color: "#4ade80", weight: 3.5, opacity: 0.92 }).addTo(grpDeploy);
       }
     }
+    if (s.cartPushPath) {
+      L.polyline(s.cartPushPath, { color: "#020617", weight: 6.5, opacity: 0.65 }).addTo(grpDeploy);
+      L.polyline(s.cartPushPath, { color: "#38bdf8", weight: 3.8, dashArray: "7,6", opacity: 0.96 })
+        .bindPopup(`<b>${s.cartPushLabel || "平滑硬化绿道推车路线"}</b><br/>天蓝虚线为公园无车平滑硬化绿道推车段（非机动车道，平推小车零爬坡，须核查入口隔离桩间距 ≥60 cm）。`).addTo(grpDeploy);
+    }
     if (s.gateCheck) {
+      const gTag = s.gateCheckTag || "⚠️ 西口岗亭/土坡入口";
       L.marker(s.gateCheck, {
         icon: L.divIcon({
           className: "",
-          html: `<div class="map-tag" style="border-color:#f97316;color:#fed7aa;background:rgba(67,20,7,0.92);">⚠️ 西口岗亭/土坡入口</div>`,
-          iconSize: [134, 22], iconAnchor: [67, 24]
+          html: `<div class="map-tag" style="border-color:#f97316;color:#fed7aa;background:rgba(67,20,7,0.92);">${gTag}</div>`,
+          iconSize: [148, 22], iconAnchor: [74, 24]
         }),
         zIndexOffset: 680
-      }).bindPopup(`<b>⚠️ 进坑门禁与土坡核验点</b><br/>${s.gateCheckLabel}<br/>高德: <code>${s.gateCheck[1].toFixed(5)},${s.gateCheck[0].toFixed(5)}</code>`).addTo(grpDeploy);
+      }).bindPopup(`<b>${gTag}</b><br/>${s.gateCheckLabel}<br/>高德: <code>${s.gateCheck[1].toFixed(5)},${s.gateCheck[0].toFixed(5)}</code>`).addTo(grpDeploy);
     }
     L.marker(s.parking, {
       icon: L.divIcon({

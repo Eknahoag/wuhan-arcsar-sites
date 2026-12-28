@@ -472,6 +472,87 @@ window.buildSiteSvg = function(s) {
       <text x="516" y="430" fill="#e2e8f0" font-size="11.2">• 车尾 ≤10 m 铺 2 块 18mm 胶合板卸黄色小车（或重型三脚架）</text>
       <text x="516" y="449" fill="#e2e8f0" font-size="11.2">• 正北（Az≈4°）跨小潭仰扫 5~6 级 0% 植被纯白灰岩多级台阶</text>
       <text x="516" y="468" fill="#86efac" font-size="11.2">• 沿西侧矿道缓坡步行至北崖干燥一级岩台布放 CR1/CR2</text>`;
+  } else if (s.schematicType === "hongqi") {
+    profile = `
+      <polygon points="0,248 395,248 425,274 605,274 645,198 765,134 915,124 980,124 980,298 0,298" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+      <polygon points="622,254 645,198 765,134 915,124 915,140 770,150 656,210 638,262" fill="#e2e8f0" stroke="#ffffff" stroke-width="2.2"/>
+      <!-- Tall concrete intake/gate tower -->
+      <rect x="822" y="72" width="22" height="60" fill="#cbd5e1" stroke="#f8fafc" stroke-width="1.6"/>
+      <rect x="816" y="64" width="34" height="10" rx="2" fill="#f8fafc" stroke="#334155" stroke-width="1.2"/>
+      <line x1="844" y1="88" x2="915" y2="124" stroke="#cbd5e1" stroke-width="3"/>
+      <rect x="412" y="252" width="218" height="22" fill="#0e7490" fill-opacity="0.68" stroke="#38bdf8" stroke-width="1.2"/>
+      <text x="521" y="267" fill="#cffafe" font-size="10.5" font-weight="700" text-anchor="middle">凤栖湖开阔水面（0% 树挡 · 正交视场）</text>
+      ${drawSUV(16, 174, "郑店中学柏油停")}
+      <line x1="142" y1="220" x2="216" y2="220" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arrC)"/>
+      <text x="179" y="210" fill="#7dd3fc" font-size="10.5" font-weight="700" text-anchor="middle">绿道平推 155m</text>
+      <text x="179" y="236" fill="#86efac" font-size="9.8" text-anchor="middle">(-4% 微下坡免爬!)</text>
+      ${drawYellowCart(242, 167, false)}
+      <polygon points="301,160 648,198 832,74" fill="url(#beamGrad)"/>
+      <line x1="301" y1="160" x2="660" y2="192" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="301" y1="160" x2="765" y2="134" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="301" y1="160" x2="832" y2="74" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <polygon points="738,144 729,158 747,158" fill="#facc15" stroke="#000" stroke-width="1.5"/>
+      <rect x="572" y="132" width="144" height="22" rx="5" fill="#1e1b4b" fill-opacity="0.92" stroke="#facc15" stroke-width="1.1"/>
+      <text x="644" y="147" fill="#fef08a" font-size="10.8" font-weight="700" text-anchor="middle">▲ CR2 迎水混凝土坡</text>
+      <polygon points="833,64 824,78 842,78" fill="#facc15" stroke="#000" stroke-width="1.5"/>
+      <rect x="655" y="54" width="154" height="22" rx="5" fill="#1e1b4b" fill-opacity="0.92" stroke="#facc15" stroke-width="1.1"/>
+      <text x="732" y="69" fill="#fef08a" font-size="10.8" font-weight="700" text-anchor="middle">▲ CR1 进水塔混凝土台</text>
+      <rect x="256" y="48" width="318" height="54" rx="8" fill="#082f49" stroke="#10b981" stroke-width="1.6"/>
+      <text x="415" y="69" fill="#6ee7b7" font-size="12" font-weight="700" text-anchor="middle">市区 30km 首选：205m 纯混凝土迎水坝 + 进水塔</text>
+      <text x="415" y="89" fill="#e0f2fe" font-size="11" text-anchor="middle">斜距 R=75~225m · 高差 15m(+塔) · -6/0/+12°</text>`;
+    plan = `
+      <rect x="22" y="340" width="936" height="165" rx="10" fill="#0f172a" stroke="#263449" stroke-width="1.5"/>
+      <text x="38" y="363" fill="#6ee7b7" font-size="13" font-weight="700">为什么选西岸 U 型半岛（而不站南广场）？— 彻底绕开南坡脚密树带 + 西口进场零爬坡！</text>
+      <rect x="44" y="386" width="435" height="98" rx="8" fill="#141e33" stroke="#10b981" stroke-width="1.4"/>
+      <text x="60" y="409" fill="#6ee7b7" font-size="12" font-weight="700">① 西线平推方案（与坝顶同高 Z=46.9m）</text>
+      <text x="60" y="430" fill="#e2e8f0" font-size="11.2">• 停郑店中学东侧双车道柏油路，绝不走东侧 +17.6% 陡坡</text>
+      <text x="60" y="449" fill="#e2e8f0" font-size="11.2">• 过西口沿平整环湖硬化绿道微下坡 (-4%) 推小车 155 m 到 P0</text>
+      <text x="60" y="468" fill="#fde047" font-size="11.2">• 45°~65° 近正交直扫 205 m 纯混凝土迎水坝 + 东侧进水塔</text>
+      <rect x="500" y="386" width="438" height="98" rx="8" fill="#141e33" stroke="#f59e0b" stroke-width="1.4"/>
+      <text x="516" y="409" fill="#fde68a" font-size="12" font-weight="700">② 首次踩点必核实 2 件事</text>
+      <text x="516" y="430" fill="#e2e8f0" font-size="11.2">• 核实公园西口防车隔离桩间距能否推进 60 cm 宽黄色小车</text>
+      <text x="516" y="449" fill="#e2e8f0" font-size="11.2">• 周末露营骑行游客较多，务必选工作日用美纹胶带无痕作业</text>
+      <text x="516" y="468" fill="#86efac" font-size="11.2">• 若想把斜距拉远至 180–225 m，再顺平路北推 65 m 即达观景挑台</text>`;
+  } else if (s.schematicType === "jiufeng") {
+    profile = `
+      <polygon points="0,250 388,250 420,274 620,274 655,212 670,148 860,148 885,212 980,212 980,298 0,298" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+      <!-- 6-bay concrete spillway dam & piers -->
+      <rect x="665" y="148" width="195" height="92" fill="#94a3b8" stroke="#f8fafc" stroke-width="2"/>
+      <rect x="688" y="158" width="12" height="78" fill="#e2e8f0" stroke="#334155" stroke-width="1.1"/>
+      <rect x="720" y="158" width="12" height="78" fill="#e2e8f0" stroke="#334155" stroke-width="1.1"/>
+      <rect x="752" y="158" width="12" height="78" fill="#e2e8f0" stroke="#334155" stroke-width="1.1"/>
+      <rect x="784" y="158" width="12" height="78" fill="#e2e8f0" stroke="#334155" stroke-width="1.1"/>
+      <rect x="816" y="158" width="12" height="78" fill="#e2e8f0" stroke="#334155" stroke-width="1.1"/>
+      <rect x="662" y="138" width="202" height="12" rx="2" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+      <rect x="406" y="252" width="232" height="22" fill="#0e7490" fill-opacity="0.68" stroke="#38bdf8" stroke-width="1.2"/>
+      <text x="522" y="267" fill="#cffafe" font-size="10.5" font-weight="700" text-anchor="middle">九峰水库开阔水面（斜距 113~180 m）</text>
+      ${drawSUV(18, 176, "堤顶路柏油停")}
+      <line x1="145" y1="222" x2="215" y2="222" stroke="#4ade80" stroke-width="2.2" marker-start="url(#arrG)" marker-end="url(#arrG)"/>
+      <text x="180" y="212" fill="#86efac" font-size="10.8" font-weight="700" text-anchor="middle">0~15m 直卸</text>
+      ${drawYellowCart(242, 169, false)}
+      <polygon points="301,162 664,230 666,140" fill="url(#beamGrad)"/>
+      <line x1="301" y1="162" x2="668" y2="222" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="301" y1="162" x2="740" y2="175" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="301" y1="162" x2="848" y2="142" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <polygon points="694,132 685,146 703,146" fill="#facc15" stroke="#000" stroke-width="1.5"/>
+      <rect x="540" y="122" width="132" height="22" rx="5" fill="#1e1b4b" fill-opacity="0.92" stroke="#facc15" stroke-width="1.1"/>
+      <text x="606" y="137" fill="#fef08a" font-size="10.8" font-weight="700" text-anchor="middle">▲ CR1/CR2 闸墩台</text>
+      <rect x="256" y="48" width="318" height="54" rx="8" fill="#082f49" stroke="#38bdf8" stroke-width="1.6"/>
+      <text x="415" y="69" fill="#7dd3fc" font-size="12" font-weight="700" text-anchor="middle">全城最近 20.4 km (28 min) · 六孔纯混凝土溢流闸坝</text>
+      <text x="415" y="89" fill="#e0f2fe" font-size="11" text-anchor="middle">斜距 R=113~180m · 坝高 8~10m · 工作日清晨练手场</text>`;
+    plan = `
+      <rect x="22" y="340" width="936" height="165" rx="10" fill="#0f172a" stroke="#263449" stroke-width="1.5"/>
+      <text x="38" y="363" fill="#7dd3fc" font-size="13" font-weight="700">光谷半小时极速户外联调定位：上午 8:00 实测、中午回武大跑通 MATLAB 全流程</text>
+      <rect x="44" y="386" width="435" height="98" rx="8" fill="#141e33" stroke="#38bdf8" stroke-width="1.4"/>
+      <text x="60" y="409" fill="#7dd3fc" font-size="12" font-weight="700">① 东岸堤顶路双向柏油直达（免胶合板！）</text>
+      <text x="60" y="430" fill="#e2e8f0" font-size="11.2">• 武大出发仅 20.4 km，九峰一路转堤顶路直抵临水湾 P0</text>
+      <text x="60" y="449" fill="#e2e8f0" font-size="11.2">• 跨水 113–180 m 45°~55° 直扫 ~95 m 六孔混凝土溢流闸坝</text>
+      <text x="60" y="468" fill="#86efac" font-size="11.2">• 最适合先验证逆变电源、推车双闭环与短距跨水重定位流程</text>
+      <rect x="500" y="386" width="438" height="98" rx="8" fill="#141e33" stroke="#f59e0b" stroke-width="1.4"/>
+      <text x="516" y="409" fill="#fde68a" font-size="12" font-weight="700">② 诚实局限与避坑提醒</text>
+      <text x="516" y="430" fill="#e2e8f0" font-size="11.2">• 光谷网红绿道周末人车极多且可能限行，仅限工作日清晨去！</text>
+      <text x="516" y="449" fill="#e2e8f0" font-size="11.2">• 若堤顶路入口设卡，停书画路南口沿平滑柏油平推 ~110 m 亦可</text>
+      <text x="516" y="468" fill="#fca5a5" font-size="11.2">• 坝高仅 8~10 m，做大高差 3D 解耦主实验请赴凤栖湖/道观河/陆水</text>`;
   } else {
     profile = `
       <polygon points="0,148 370,148 410,196 440,196 480,242 515,242 555,280 630,280 670,238 700,238 740,192 770,192 812,146 842,146 890,98 980,98 980,305 0,305" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
