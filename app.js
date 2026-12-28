@@ -1452,6 +1452,8 @@
     document.querySelectorAll(".view-pane").forEach(p => p.classList.toggle("active", p.id === "view-" + viewName));
     if (viewName === "map") {
       setTimeout(() => map.invalidateSize(), 60);
+    } else if (viewName === "view3d") {
+      window.ARCSAR_VIEW3D.renderView3D(document.getElementById("view3d-root"), activeSite);
     } else if (viewName === "protocol") {
       renderProtocolView();
     } else if (viewName === "logbook") {
@@ -1492,7 +1494,8 @@
     }
 
     updateAllBadges();
-    if (activeView === "protocol") renderProtocolView();
+    if (activeView === "view3d") window.ARCSAR_VIEW3D.renderView3D(document.getElementById("view3d-root"), activeSite);
+    else if (activeView === "protocol") renderProtocolView();
     else if (activeView === "logbook") renderLogbookView();
     else if (activeView === "checklist") renderChecklistView();
   }
@@ -1521,6 +1524,7 @@
   });
   document.getElementById("btn-top-route").addEventListener("click", () => selectSite(activeSite.id, "route"));
   document.getElementById("btn-top-sat").addEventListener("click", () => selectSite(activeSite.id, "sat"));
+  document.getElementById("btn-top-3d").addEventListener("click", () => switchView("view3d"));
   document.getElementById("btn-top-protocol").addEventListener("click", () => switchView("protocol"));
   document.getElementById("btn-top-log").addEventListener("click", () => switchView("logbook"));
 
